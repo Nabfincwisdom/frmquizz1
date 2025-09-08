@@ -1,0 +1,1179 @@
+
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRM Part II — Full Text Quiz (Importable)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='100%25' height='100%25' fill='%230f172a'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Verdana' font-size='38' fill='%23ffffff'%3EFRM%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --chip:#f1f5f9; --ok:#065f46; --bad:#9f1239; --accent:#111827; }
+  [data-theme="dark"] { --bg:#0b1220; --card:#0f172a; --text:#e5e7eb; --muted:#94a3b8; --border:#1f2a44; --chip:#111827; --ok:#34d399; --bad:#f87171; --accent:#e2e8f0; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif; }
+  .wrap { max-width: 1000px; margin: 16px auto; padding: 0 12px; }
+  h1 { margin:0 0 8px; font-size: 22px; }
+  .lead { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+  .toolbar, .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom: 10px; }
+  .btn { appearance:none; border:1px solid var(--border); background:var(--card); color:var(--text); padding:6px 10px; border-radius:10px; cursor:pointer; font-size:14px; }
+  .btn:active { transform: scale(0.99); }
+  .chip { display:inline-block; padding:2px 6px; border:1px solid var(--border); border-radius:999px; background:var(--chip); color:var(--muted); font-size:12px; }
+  .switch { display:flex; align-items:center; gap:6px; font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; margin-bottom:10px; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .content { padding:12px; }
+  .stem { font-size:16px; line-height:1.5; white-space:pre-wrap; }
+  .opts { display:grid; gap:6px; margin-top:8px; }
+  label.opt { display:flex; gap:8px; align-items:flex-start; padding:8px 10px; border:1px solid var(--border); border-radius:10px; background:var(--bg); }
+  details { margin-top:8px; }
+  details summary { cursor:pointer; font-weight:600; }
+  .official { padding:8px; border:1px dashed var(--border); border-radius:10px; background:var(--chip); margin-top:8px; white-space:pre-wrap; color:var(--muted); }
+  .score { font-size:13px; color: var(--muted); }
+  .ok { color: var(--ok); font-weight:700; }
+  .hidden { display:none; }
+  .banner { background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:8px 10px; border-radius:10px; margin:10px 0; }
+  [data-theme="dark"] .banner { background:#442a10; border-color:#a16207; color:#fde68a; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.4); display:none; align-items:center; justify-content:center; padding:10px; }
+  .modal .box { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:12px; max-width: 900px; width: 100%; padding:12px; }
+  textarea { width:100%; min-height: 260px; padding:10px; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--text); }
+  .help { font-size:13px; color:var(--muted); white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>FRM Part II — Full Question Text Quiz</h1>
+  <p class="lead">Import the full question text (A–D) from your PDF — it will be saved locally and used going forward. If you skip import, a concise fallback is shown. Static fallback via <code>?fallback=1</code>.</p>
+
+  <div id="iab" class="banner hidden">
+    Opening inside an app can block interactivity. Tap the browser menu and choose <strong>“Open in Safari/Chrome”</strong>.
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="importBtn">Import full questions</button>
+    <button class="btn" id="newSet">New Random</button>
+    <button class="btn" id="check">Check Score</button>
+    <button class="btn" id="reset">Reset Progress</button>
+    <span class="chip" id="score">—</span>
+    <span class="chip" id="breakdown">—</span>
+    <label class="switch"><input type="checkbox" id="onlyWrong"> only incorrect</label>
+    <label class="switch"><input type="checkbox" id="darkToggle"> dark</label>
+    <button class="btn" id="timerBtn">Start</button><span class="chip" id="timer">00:00</span>
+  </div>
+
+  <div id="app" class="hidden"></div>
+
+  <div id="fallback">
+    
+  <div class="card"><div class="content">
+    <div><strong>Q1.</strong> <span class="stem">A risk consultant is assessing a small bank’s liquidity risk profile. Which trend is the strongest early warning signal?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q1" value="A"> A. A decrease in peers’ stock prices (not the bank’s)</label>
+      <label class="opt"><input type="radio" name="q1" value="B"> B. An increase in available credit lines from other FIs</label>
+      <label class="opt"><input type="radio" name="q1" value="C"> C. Widening spreads on the bank’s issued debt and CDS</label>
+      <label class="opt"><input type="radio" name="q1" value="D"> D. Significant asset growth funded by stable liabilities</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">A risk consultant is assessing a small bank’s liquidity risk profile. While reviewing a 
+presentation produced by the bank, the consultant comes across a list of early 
+warning indicators used to signal potentially heightened liquidity risk. Which of the 
+following trends should  the consultant consider as the strongest warning signal for 
+potential liquidity risk at the bank?  
+ A A decrease in the stock price of some of the bank’s peers but not in the stock price 
+of the bank itself  
+ B An increase in available credit lines received from other financial institutions.  
+ C Widening spreads on the bank’s issued debt and credit default swap s 
+ D Significant asset growth funded by an increase in stable liabilities  
+ Correct 
+Answer  C 
+ Explanation  C is correct. Wider spreads indicate a loss of market confidence in the bank and a 
+higher cost of funding.  
+ 
+A is incorrect. A stronger  early -warning  indicator (EWI) for the bank would be a 
+decrease in stock price of the bank relative to its peers.  
+ 
+B is incorrect. A decrease, not an increase, in available credit is problematic for 
+liquidity.  
+ 
+D is incorrect. Rapid asset growth funded by volatile liabilities would be more 
+problematic.  
+ Section  Liquidity and Treasury Risk  
+ Learning 
+Objective  Evaluate the characteristics of sound Early Warning Indicators (EWI) measures.  
+ Reference  Shyam Venkat, Stephen Baird, Liquidity Risk Management (John Wiley &amp; Sons, 
+2016). Chapter 6 - Early Warning Indicators  
+  
+ 
+51</div>
+      <div class="score">Correct answer: <span class="ok">C</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q2.</strong> <span class="stem">A risk manager estimates 1-day 95% VaR under normal and lognormal assumptions. Which is correct?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q2" value="A"> A. Normal 1.63%, Lognormal 1.76%</label>
+      <label class="opt"><input type="radio" name="q2" value="B"> B. Normal 2.69%, Lognormal 2.88%</label>
+      <label class="opt"><input type="radio" name="q2" value="C"> C. Normal 2.74%, Lognormal 2.92%</label>
+      <label class="opt"><input type="radio" name="q2" value="D"> D. Normal 3.26%, Lognormal 3.48%</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">A risk manager is estimating the market risk of a portfolio using both the arithmetic 
+returns with normal distribution assumptions and the geometric returns with 
+lognormal distribution assumptions. The manager gathers the following data on the 
+portfolio:  
+ 
+• Annualized average of arithmetic returns: 16%  
+• Annualized standard deviation of arithmetic returns: 27%  
+• Annualized average of geometric returns: 13%  
+• Annualized standard deviation of geometric returns: 29%  
+• Current portfolio value: EUR 5,200,000  
+• Trading days in a year: 252  
+ 
+Assuming both daily arithmetic returns and daily geometric returns are serially 
+independent, which of the following statements is correct?  
+ A The 1 -day normal 95% VaR is equal to 1.63% and the 1 -day lognormal 95% VaR is 
+equal to 1.76%.  
+ B The 1 -day normal 95% VaR is equal to 2.69% and the 1 -day lognormal 95% VaR is 
+equal to 2.88%.  
+ C The 1 -day normal 95% VaR is equal to 2.74% and the 1 -day lognormal 95% VaR is 
+equal to 2.92%.  
+ D The 1 -day normal 95% VaR is equal to 3.26% and the 1 -day lognormal 95% VaR is 
+equal to 3.48%.  
+ Correct 
+Answer  C 
+ Explanation  1-day normal 95% VaR = -[(0.16/252) -1.645*0.27/sqrt(252)] = 2.74%  
+1-day lognormal 95% VaR = 1 -exp[(0.13/252) -0.29*1.645/sqrt(252)] = 2.92%  
+ Section  Market Risk Measurement and Management  
+ Learning 
+Objective  Estimate VaR using a parametric approach for both normal and lognormal return 
+distributions.  
+ Reference  Kevin Dowd, Measuring Market Risk, 2nd Edition (West Sussex, England: John 
+Wiley &amp; Sons, 2005). Chapter 3 - Estimating Market Risk Measures: An Introduction 
+and Overview  
+  
+ 
+52</div>
+      <div class="score">Correct answer: <span class="ok">C</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q3.</strong> <span class="stem">Operational resilience best practice for important business services at a fast-growing brokerage?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q3" value="A"> A. Increase sales incentives</label>
+      <label class="opt"><input type="radio" name="q3" value="B"> B. Consolidate HR/payroll</label>
+      <label class="opt"><input type="radio" name="q3" value="C"> C. Hold more op-risk capital</label>
+      <label class="opt"><input type="radio" name="q3" value="D"> D. Increase trading platform bandwidth + remote backup</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">A UK -based retail brokerage firm has recently experienced rapid growth through a 
+series of acquisitions and plans to improve its operational resilience in order to 
+comply with new requirements issued by national regulators. The CRO asks an 
+operational risk manager to assess best practices in this area and to suggest 
+potential actions that the firm should take to meet this objective. Which of the 
+following actions would be most appro priate for the manager to recommend in order 
+to comply with the regulatory guidelines concerning operational resilience for 
+important business services?  
+ A Increase the existing performance incentives for the firm’s brokers and sales 
+representatives to further enhance their productivity.  
+ B Reduce costs by consolidating the human resources and payroll functions of the 
+acquired firms into a single firm -wide process.  
+ C Reserve additional economic capital for operational risk to provide an incremental 
+capital cushion against potentially extreme operational losses.  
+ D Increase the bandwidth capacity for the firm’s equity trading platform and procure 
+remote backup capabilities so the platform can continue to function during an 
+outage.  
+ Correct 
+Answer  D 
+ Explanation  D is correct. Operational resilience relates to the ability of firms and the financial 
+sector as a whole to prevent, adapt, respond to, recover from, and learn from 
+operational disruptions. Importantly, regulators view operational resilience from the 
+perspective of “imp ortant business services” which would cause intolerable levels of 
+harm to consumers or market integrity if they are disrupted. The firm’s trading 
+platform is an example of an important business service and as such these actions 
+should improve its resilienc e and help to comply with regulatory expectations.  
+ 
+A is incorrect. Increasing internal performance incentives does not necessarily 
+increase the ability of the firm’s ability to deliver its processes reliably.  
+ 
+B is incorrect. While consolidating costs from multiple systems might be efficient, 
+human resources and payroll are not customer facing systems and improvements to 
+them would not benefit customers or market integrity.  
+ 
+C is incorrect. Reserving additional economic capital for operational risk, while 
+potentially beneficial for risk management purposes, does not directly improve the 
+ability of any of the firm’s important business services to become more resilient to 
+potential disruptions.  
+ Section  Operational risk and resilience  
+ Learning 
+Objective  Describe operational resilience, identify the elements of an operational resilience 
+framework, and summarize regulatory expectations for operational resilience.  
+ Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New 
+York, NY: Pearson, 2022).  
+Chapter 1 – Introduction to Operational Risk and Resilience  
+  
+ 
+53</div>
+      <div class="score">Correct answer: <span class="ok">D</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q4.</strong> <span class="stem">Basel II/III operational risk governance improvement when adopting SA?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q4" value="A"> A. Outsource to replace internal controls</label>
+      <label class="opt"><input type="radio" name="q4" value="B"> B. Model internal loss distribution for regulatory capital</label>
+      <label class="opt"><input type="radio" name="q4" value="C"> C. Require independent review of op-risk framework</label>
+      <label class="opt"><input type="radio" name="q4" value="D"> D. Risk mgmt function owns risk exposures in lines</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">The board of directors of a midsize bank has recommended that the bank improve 
+its processes for managing operational risk. The CEO asks an enterprise risk 
+manager to review the bank’s tools and processes for managing operational risk 
+and to suggest improv ements that are consistent with Basel II and Basel III 
+guidelines for operational risk governance. The bank also plans to adopt the new 
+Basel III standardized approach (SA) to determine its regulatory capital for 
+operational risk. Which of the following ac tions should the manager recommend that 
+the bank take?  
+ A Use third -party outsourcing agreements to replace most internal controls performed 
+by senior managers and business line managers.  
+ B Develop an internal approach to model the distribution of operational risk losses and 
+use it to determine the bank’s regulatory capital.  
+ C Require an independent review of the bank’s operational risk management 
+framework.  
+ D Designate the risk management function as the primary owner of risk exposures 
+within each business line.  
+ Correct 
+Answer  C 
+ Explanation  C is correct. The board of directors of a bank should ensure that the bank’s 
+framework is subject to independent review by audit or other appropriately trained 
+parties.  
+ 
+A is incorrect. Banks should view risk transfer tools, such as outsourcing and 
+insurance, as complementary to a process of thorough internal operational risk 
+controls. Outsourcing should not be viewed as a replacement for internal controls or 
+to relieve ma nagement of the responsibility to manage operational risk. In addition, 
+outsourcing can actually introduce operational risk to the bank.  
+ 
+B is incorrect. The standardized approach does not require the use of an internal 
+model, and in fact, the new Basel recommendation of the standardized approach for 
+all banks phased out the earlier Advanced Measurement Approaches, in which 
+some large banks developed internal models to determine their regulatory capital.  
+ 
+D is incorrect. Risk owners are those responsible for the consequences of the risks 
+they generate or supervise and, as such, their assessment and mitigation. This 
+refers to the business lines, which should serve as the primary owners of the risk 
+taken with in their business lines, and not the risk management function. Instead, the 
+risk management function should develop and maintain policies to manage 
+operational risk, review the business lines’ risk management activity and have the 
+power to challenge the re levance and consistency of the business unit’s 
+implementation of risk management controls. These responsibilities do not make the 
+risk management function the primary owner of the risk, however.  
+ Section  Operational Risk and Resilience  
+ Learning 
+Objective  Explain the Basel regulatory expectations for the governance of an operational risk 
+management framework.  
+ 
+54 
+  Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New 
+York, NY: Pearson, 2022). Chapter 1 – Introduction</div>
+      <div class="score">Correct answer: <span class="ok">C</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q5.</strong> <span class="stem">Liquidity transfer pricing (LTP) governance best practice: which is correct?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q5" value="A"> A. Reduce liquidity cushion costs via long-term funding</label>
+      <label class="opt"><input type="radio" name="q5" value="B"> B. LTP for contingent obligations only after first drawdown</label>
+      <label class="opt"><input type="radio" name="q5" value="C"> C. Pooled average cost is most accurate</label>
+      <label class="opt"><input type="radio" name="q5" value="D"> D. LTP should reflect costs, benefits, and risks of bank as a whole</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">A risk consultant has been hired by a bank to review and evaluate the bank’s 
+current liquidity transfer pricing (LTP) policy and recommend changes to it. The 
+consultant reviews the governance of the LTP process and prepares a report based 
+on industry best practic es. Which of the following would be a correct 
+recommendation for the consultant to make?  
+ A The real costs of the bank’s liquidity cushion are best reduced through long -term 
+funding.  
+ B LTP of contingent bank obligations, such as collateral calls and committed lines of 
+credit, can only be conducted after the first drawdown.  
+ C A pooled average cost of funds approach is the most accurate LTP formula.  
+ D A liquidity transfer price should reflect the costs, benefits, and risks of the bank as a 
+whole.  
+ Correct 
+Answer  A 
+ Explanation  A is correct. The bank’s liquidity cushion real costs are best reduced through long -
+term funding.  
+ 
+B is incorrect. Contingent bank obligations such as collateral calls and committed 
+lines of credit are assigned a liquidity transfer price when established.  
+ 
+C is incorrect. A matched -maturity marginal cost of funds approach is the most 
+accurate transfer pricing formula.  
+ 
+D is incorrect. Liquidity transfer pricing should reflect the costs, benefits and risks of 
+respective businesses.  
+ Section  Liquidity and Treasury Risk  
+ Learning 
+Objective  Discuss the process of liquidity transfer pricing (LTP) and identify be st practices for 
+the governance and implementation of an LTP process.  
+ Reference  Joel Grant, 2011, “Liquidity Transfer Pricing: A Guide to Better Practice,” Occasional 
+Paper, Financial Stability Board, Bank for International Settlements  
+  
+ 
+55</div>
+      <div class="score">Correct answer: <span class="ok">A</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q10.</strong> <span class="stem">Operational loss reporting after hurricane destroyed branches; insurance later pays part. Which is correct?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q10" value="A"> A. Report gross loss, exclude insurance settlement</label>
+      <label class="opt"><input type="radio" name="q10" value="B"> B. Include opportunity costs of lost business</label>
+      <label class="opt"><input type="radio" name="q10" value="C"> C. Include legal costs to obtain rebuild permits</label>
+      <label class="opt"><input type="radio" name="q10" value="D"> D. Report as market risk, not operational</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">A bank owned five retail branch buildings that were destroyed in a hurricane. 
+Several months later, the bank received a settlement payment from its insurance 
+company that covered a portion of the value of the buildings. A risk manager is 
+preparing an opera tional risk incident report of this loss for the national regulator 
+and wants to ensure that all the appropriate costs are included in the report and that 
+the reporting process meets best industry practices. Which of the following 
+statements correctly desc ribes how the losses from this event should be reported?  
+ A The report should include the gross loss incurred as a result of the event, but not 
+the settlement payment received from the insurance company.  
+ B The reported loss should include an estimate of the opportunity costs of banking 
+business lost at the affected branches.  
+ C The reported loss should include the legal costs paid to obtain construction permits 
+to rebuild the destroyed branch buildings.  
+ D The losses should be reported as a market risk event rather than an operational risk 
+event because they resulted in a reduction of the value of the bank’s real estate 
+portfolio.  
+ Correct 
+Answer  C 
+ Explanation  C is correct. Regulators generally only require the recording of losses directly 
+identifiable as negative financial effects of operational incidents. Known legal costs 
+incurred as a result of the loss are an example of direct financial losses and should 
+be included as part of the report.  
+ 
+A is incorrect. The payment from the insurance company is considered a recovery 
+and should be included in the report.  
+ 
+B is incorrect. Only direct costs are required to be reported to the regulator. The 
+foregone revenues due to the destroyed buildings cannot be directly quantified as a 
+cost incurred by the bank and therefore are not required to be included in the report. 
+Generally, estimates of foregone revenues due to operational loss events do not 
+qualify to be included in loss reports because they are not direct costs or estimates 
+such as a loss provision for expected costs in the future.  
+ 
+D is incorrect. Damage due to natural disasters is an operational risk, classified 
+under the Damage to Physical Assets category, and should not be classified as 
+market risk. Also, even in cases where operational risk is more directly related to 
+market risk  (such as an unintentional error in booking a position that results in a 
+market risk loss), the “boundary event” between operational risk and market risk 
+should be classified as an operational risk.  
+ Section  Operational Risk and Resilience  
+ Learning 
+Objective  Explain best practices for the collection of operational loss data and reporting of 
+operational loss incidents, including regulatory expectations.  
+ 
+61 
+  Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New 
+York, NY: Pearson, 2022). Chapter 4 – Risk Measurement and Assessment</div>
+      <div class="score">Correct answer: <span class="ok">C</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q11.</strong> <span class="stem">High-rate, flat curve; legacy low-yield Treasuries; record profitability. Maintain total income — best strategy?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q11" value="A"> A. Barbell</label>
+      <label class="opt"><input type="radio" name="q11" value="B"> B. Carry trade</label>
+      <label class="opt"><input type="radio" name="q11" value="C"> C. Ride the curve</label>
+      <label class="opt"><input type="radio" name="q11" value="D"> D. Tax swap</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">A bank treasurer is seeking to identify the most appropriate investment maturity 
+strategy to apply considering the status of its balance sheet and the economic 
+conditions it is currently facing. The treasurer gathers the following information:  
+ 
+• The bank faces a high interest rate environment with a flat yield curve.  
+• The bank’s asset mix includes a high proportion of US Treasury bonds 
+purchased years ago when interest rates were significantly lower.  
+• The bank has a high proportion of revenues from loans and anticipates a 
+record high level of profitability this year.  
+ 
+Which of the following strategies would be the most appropriate for the bank to take 
+in order to maintain its current level of total income?  
+ A Barbell strategy  
+ B Carry trade  
+ C Riding the yield curve  
+ D Tax swap  
+ Correct 
+Answer  D 
+ Explanation  D is correct. The bank can sell its US Treasury bonds to trigger losses and reinvest 
+in higher yielding US Treasury bonds. Likewise, the record profitability will offset the 
+bond sale losses and through both thereby maintain its current level of total income.  
+ 
+A is incorrect. A barbell strategy is utilized when a bank has two concerns: short -
+term liquidity and income.  
+ 
+B is incorrect. Carry trade is not effective when the yield curve is flat because it 
+involves borrowing funds at the short end of the yield curve and investing funds at 
+the long end of the curve to capture the higher interest rate.  
+ 
+C is incorrect. Riding the Yield Curve will increase income to the bank as securities 
+previously purchased are later sold as the time to maturity declines in combination 
+with moving down an upward sloping yield curve. Since the yield curve is flat this 
+strategy is not appropriate.  
+ Section  Liquidity and Treasury Risk  
+ Learning 
+Objective  Apply investment maturity strategies and maturity management tools based on the 
+yield curve and duration.  
+ Reference  Peter Rose, Sylvia Hudgins, Bank Management &amp; Financial Services, 9th Edition 
+(New York, NY: McGraw -Hill, 2013).  Chapter 10. The Investment Function in 
+Financial -Services Management  
+  
+ 
+62</div>
+      <div class="score">Correct answer: <span class="ok">D</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q13.</strong> <span class="stem">Which is correct regarding FRTB evolution vs Basel I/II.5?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q13" value="A"> A. FRTB requires firm-wide market risk (not desk)</label>
+      <label class="opt"><input type="radio" name="q13" value="B"> B. FRTB encourages universal internal models</label>
+      <label class="opt"><input type="radio" name="q13" value="C"> C. FRTB uses single 10-day liquidity horizon</label>
+      <label class="opt"><input type="radio" name="q13" value="D"> D. FRTB uses stressed ES (vs VaR / stressed VaR before)</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">A regulatory analyst at a large multinational bank is examining regulatory 
+requirements the bank must comply with under the Basel Committee’s FRTB 
+guidelines. The analyst explores how the FRTB guidelines evolved from the Basel I 
+and Basel II.5 frameworks as well as the instructions for applying the guidelines. 
+Which of the following is correct regarding th e FRTB?  
+ A While Basel I and Basel II.5 allowed market risk to be calculated at the trading desk 
+level, FRTB requires that market risk be calculated on a firm -wide basis.  
+ B While Basel I and Basel II.5 emphasized the use of a standardized approach to 
+calculating market risk, FRTB encourages each bank to develop and rely on an 
+internal models approach.  
+ C FRTB standardizes the liquidity horizon used for all risk factors in the market risk 
+capital calculation as 10 days, rather than the different horizons used in Basel I and 
+Basel II.5.  
+ D FRTB requires that the stressed ES measure be used in determining market risk 
+capital, rather than the VaR and stressed VaR measures that were used in Basel I 
+and Basel II.5, respectively.  
+ Correct 
+Answer  D 
+ Explanation  D is correct. The Basel committee has moved from the VaR and stressed VaR 
+measures used in Basel I and Basel II.5 to the stressed ES measure used in FRTB.  
+ 
+A is incorrect. The reasoning is reversed. FRTB allows market risk to be calculated 
+at the trading desk level.  
+ 
+B is incorrect. The FRTB is a culmination of Basel committee efforts to place less 
+reliance on internal models approach. Under FRTB, all banks must calculate market 
+risk capital using a standardized approach, even if they have been approved to use 
+an inter nal models approach.  
+ 
+C is incorrect. The FRTB introduces 5 different liquidity horizons that are better 
+matched to the liquidity horizons of different risk factors than the earlier 10 -day 
+horizons used in Basel I and Basel II.5.  
+ Section  Market Risk Measurement and Management  
+ Learning 
+Objective  Describe the changes to the Basel framework for calculating market risk capital 
+under the Fundamental Review of the Trading Book (FRTB) and the motivations for 
+these changes.  
+ Reference  John C. Hull, Risk Management and Financial Institutions, 6th Edition (Hoboken, 
+NJ: John Wiley &amp; Sons, 2023). Chapter 18. Fundamental Review of the Trading 
+Book  
+  
+ 
+66</div>
+      <div class="score">Correct answer: <span class="ok">D</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q14.</strong> <span class="stem">Model descriptions: Ho-Lee vs CIR. Which is correct?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q14" value="A"> A. Ho-Lee drift constant</label>
+      <label class="opt"><input type="radio" name="q14" value="B"> B. Ho-Lee negative drift when r above mean</label>
+      <label class="opt"><input type="radio" name="q14" value="C"> C. CIR basis-point vol ∝ sqrt(r)</label>
+      <label class="opt"><input type="radio" name="q14" value="D"> D. CIR vol declines exponentially to constant</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">The CRO of a hedge fund asks the risk team to develop a term -structure model for 
+fitting interest rates that is appropriate to use in the fund’s options pricing practice. 
+The risk team is evaluating a Ho -Lee model with time -dependent drift, and a Cox -
+Inger soll-Ross model with time -dependent volatility. Which of the following is a 
+correct description of the specified model?  
+ A In the Ho -Lee model, the drift of the interest rate process is presumed to be 
+constant.  
+ B In the Ho -Lee model, when the short -term rate is above its long -run equilibrium 
+value, the drift is presumed to be negative.  
+ C In the Cox-Ingersoll -Ross model, the basis -point volatility of the short -term rate is 
+presumed to be proportional to the square root of the rate.  
+ D In the Cox -Ingersoll -Ross model, the volatility of the short -term rate is presumed to 
+decline exponentially to a constant long -run level.  
+ Correct 
+Answer  C 
+ Explanation  C is correct. In the CIR model, the basis -point volatility of the short rate is not 
+independent of the short rate as other simpler models assume. The annualized 
+basis - point volatility equals 𝜎*sqrt(r). Short -term rate in the CIR model cannot be 
+negative because of the combined property that (i) basis -point volatility equals zero 
+when short -term rate is zero, and (ii) the drift is positive when the short -term rate is 
+zero.  
+ 
+A is incorrect. In the Ho -Lee model, the drift of the interest rate process is presumed 
+to be time -varying.  
+ 
+B is incorrect. No long -run equilibrium value is defined in the Ho -Lee model.  
+ 
+D is incorrect. The volatility of the short -term rate is assumed to be proportional to 
+the square root of the short -rate in the CIR model.  
+ Section  Market Risk Measurement and Management  
+ Learning 
+Objective  Describe methods for addressing the possibility of negative short -term rates in term 
+structure models.  
+ 
+Construct a short -term rate tree under the Ho -Lee Model with time -dependent drift.  
+ 
+Describe the short -term rate process under the Cox -Ingersoll -Ross (CIR) and 
+lognormal models.  
+ Reference  Bruce Tuckman and Angel Serrat, Fixed Income Securities, 3rd Edition (Hoboken, 
+NJ: John Wiley &amp; Sons, 2011). Chapter 9: The Art of Term Structure Models: Drift  
+ 
+Bruce Tuckman and Angel Serrat, Fixed Income Securities, 3rd Edition (Hoboken, 
+NJ: John Wiley &amp; Sons, 2011). Chapter 10: The Art of Term Structure Models: 
+Volatility and Distribution  
+  
+ 
+67</div>
+      <div class="score">Correct answer: <span class="ok">C</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q15.</strong> <span class="stem">Swiss cheese model for transaction processing risk — expected impact?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q15" value="A"> A. Single control failure directly causes loss</label>
+      <label class="opt"><input type="radio" name="q15" value="B"> B. Every layer must fail for loss to occur</label>
+      <label class="opt"><input type="radio" name="q15" value="C"> C. Failure probabilities dependent across layers</label>
+      <label class="opt"><input type="radio" name="q15" value="D"> D. Extreme losses ↓, small losses ↑</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">An operational risk manager is presenting to a group of representatives from 
+financial institutions on the advantages and disadvantages of different approaches 
+firms use to manage operational risk. The manager provides an example of a 
+financial institution that uses the Swiss cheese model as a control structure to 
+manage the risk of operational losses due to incorrect transaction processing. 
+Which of the following correctly describes an expected impact of the firm’s use of 
+the Swiss cheese model?  
+ A Controls are structured in a way that a failure of a single key control would directly 
+result in an operational loss.  
+ B Controls are structured in a way that every layer of controls would have to fail in 
+order for an operational loss to occur.  
+ C When using this model, the probability of each subsequent control failure is 
+dependent on whether a previous control for the same process failed.  
+ D By using this model, the probability of an extreme operational loss decreases 
+significantly but the probability of small operational losses increases.  
+ Correct 
+Answer  B 
+ Explanation  B is correct. The Swiss cheese model describes the layering of multiple controls, in 
+which control weaknesses in each layer appear like holes in a slice of Swiss cheese 
+and act like their position constantly changes. In this model, all the control layers 
+would have to fail simultaneously (i.e. the holes in all layers would need to be 
+aligned) in order for an operational loss to result.  
+ 
+A is incorrect. The multiple control layers in a Swiss cheese framework imply that a 
+failure of one control does not automatically result in a loss, since other control 
+layers would need to fail too.  
+ 
+C is incorrect. Controls should be structured so that the probability of failure of 
+different controls should be independent. While a decreasing probability of 
+subsequent control failures would be beneficial, in practice achieving this might not 
+be realist ic. 
+ 
+D is incorrect. The controls are assumed to be independent, and given this structure 
+in which multiple controls must fail for an operational loss to occur, the probability of 
+both smaller and larger losses is likely to decrease after the model is implement ed. 
+ Section  Operational Risk and Resilience  
+ Learning 
+Objective  Describe the use of factor -based models that quantitatively assess operational risk, 
+and explain the application of the Swiss cheese model and the bowtie tool.  
+ Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New 
+York, NY: Pearson, 2022).  Chapter 4 – Risk Measurement and Assessment  
+  
+ 
+68</div>
+      <div class="score">Correct answer: <span class="ok">B</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q18.</strong> <span class="stem">Component VaR of stock T in a CAD 248m portfolio (σ_p=16%, σ_T=13%, ρ=0.45), 1y 95% normal.</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q18" value="A"> A. 0.096m</label>
+      <label class="opt"><input type="radio" name="q18" value="B"> B. 1.444m</label>
+      <label class="opt"><input type="radio" name="q18" value="C"> C. 2.041m</label>
+      <label class="opt"><input type="radio" name="q18" value="D"> D. 3.948m</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">A risk manager is evaluating the risks of a portfolio of stocks. Currently, the portfolio 
+is valued at CAD 248 million and contains CAD 15 million in stock T. The 
+annualized standard deviations of returns of the overall portfolio and of stock T are 
+16% and 13%, respectively. The correlation of returns between the portfolio and 
+stock T is 0.45. Assuming the risk analyst uses a 1 -year 95% VaR and the returns 
+are normally distributed, what is the component VaR of stock T?  
+ A CAD 0.096 million  
+ B CAD 1.444 million  
+ C CAD 2.041 million  
+ D CAD 3.948 million  
+ Correct 
+Answer  B 
+ Explanation  B is correct.  
+ 
+The component VaR for stock T (CVaR T) can be presented as:  
+CVaR T = VaR T*T,p, 
+where  
+VaR T = VaR of stock T  
+T,p = correlation coefficient between stock T and the portfolio.  
+ 
+Let;  
+wT represent the value of stock T,  
+σT  represent the standard deviation of stock T returns, and  
+α(95%) represent the 95% confidence factor for the VaR estimate, which is 1.645.  
+Hence,  
+VaR T = w T*σT*α(95%) = CAD 15 million x 0.13 x 1.645 = CAD 3.208 million.  
+Therefore,  
+CVaR T = T,p*VaRT = 0.45 x 3.208 = CAD 1.444 million.  
+ 
+A is incorrect. 0.096 is the marginal VaR of stock T, calculated as follows: 
+(0.45*0.13/0.16)*1.645*0.16. Marginal VaR measure is unitless.  
+ 
+C is incorrect. CAD 2.041 million is the component VaR of stock T if the manager 
+incorrectly uses the 99% VaR, i.e., 15*0.13*2.326*0.45.  
+ 
+D is incorrect. CAD 3.948 million is the incremental VaR of stock T (assuming that 
+the volatility of the portfolio without stock T remains 16% and the correlation of 
+returns between stock T and the portfolio without stock T is 0.45). It is simply the 
+weigh t of stock T in the portfolio multiplied by the portfolio VaR, i.e. 
+(15/248)*(248*0.16*1.645).  
+ Section  Risk Management and Investment Management  
+ 
+72 
+  Learning 
+Objective  Define, calculate, and compare  the following portfolio VaR measures: diversified 
+and undiversified portfolio VaR, individual VaR, incremental VaR, marginal VaR, 
+and component VaR.  
+ Reference  Philippe Jorion, Value -at-Risk: The New Benchmark for Managing Financial Risk, 
+3rd Edition (New York, NY: McGraw -Hill, 2007). Chapter 7 - Portfolio Risk: 
+Analytical Methods  
+  
+ 
+73</div>
+      <div class="score">Correct answer: <span class="ok">B</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q21.</strong> <span class="stem">Car loans securitization via SPV, revolving structure — which is correct?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q21" value="A"> A. Credit quality enhanced if issued principal &gt; assets</label>
+      <label class="opt"><input type="radio" name="q21" value="B"> B. SPV can fund cheaper if asset quality &gt; bank</label>
+      <label class="opt"><input type="radio" name="q21" value="C"> C. Revolving ignores prepayments; pays principal coupon-by-coupon</label>
+      <label class="opt"><input type="radio" name="q21" value="D"> D. SPV issues multiple securitizations; priced by WAL &amp; demand</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">A bank is planning to securitize car loans using an SPV. The bank would sell the 
+loans to an SPV through a “true sale” and the SPV would issue securities under a 
+“revolving securitization structure.” As part of its planning, the bank is reviewing 
+characteristics of securitization transactions in general as well as specific features 
+that are commonly incorporated into revolving structures. Which of the following 
+statements is correct?  
+ A The credit quality of the securitized car loan assets would be enhanced if the 
+principal value of securities issued is higher than the principal value of the assets.  
+ B The SPV can provide the bank with a funding advantage if the credit quality of the 
+securitized car loan assets is higher than the credit quality of the bank’s balance 
+sheet.  
+ C Under a revolving structure, prepayment assumptions are not incorporated, which 
+typically results in principal amounts paid to investors on a coupon -by-coupon basis 
+throughout the life of the security.  
+ D Under a revolving structure, the bank transfers the car loan assets to the SPV and 
+the SPV can issue multiple securitizations, which are priced and traded based on 
+weighted -average life of the structure as well as on investor demand.  
+ Correct 
+Answer  B 
+ Explanation  B is correct. One of the benefits of securitization for financial institutions is to obtain 
+cheaper funding: the weighted average cost of the securitization may be lower than 
+the cost of the bank’s current debt. This is often the case if the credit quality of the 
+securitized assets is higher than the credit quality of the bank’s balance sheet as a 
+whole.  
+ 
+A is incorrect. The statement incorrectly describes overcollateralization, which is an 
+enhancement made to the assets that raises their credit quality. Specifically, the 
+credit quality of the securitized car loan assets would be raised during the credit 
+rating process if the principal value of notes issued is lower (not higher) than the 
+principal value of the assets.   
+ 
+C is incorrect. The statement describes an amortizing (pass -through) SPV structure 
+and not a revolving SPV structure, which can provide principal payments in equal 
+installments or as lump sum payments at maturity. However, it incorrectly states that 
+pre-payment assumptions are not incorporated.  
+ 
+D is incorrect. The first part of the statement describes the master trust SPV 
+structure, not the revolving structure, and the reference to WAL describes the 
+amortization structure.  
+ Section  Credit Risk Measurement and Management  
+ Learning 
+Objective  Define securitization, describe the securitization process, and explain the role of 
+participants in the process.  
+ 
+Analyze the differences in the mechanics of issuing securitized products using a 
+trust versus a special purpose vehicle (SPV) and Distinguish between the three 
+main SPV structures: amortizing, revolving, and master trust.  
+ 
+76 
+  
+Explain the reasons for and the benefits of undertaking securitization.  
+ Reference  Moorad Choudhry, Structured Credit Products: Credit Derivatives &amp; Synthetic 
+Securitization, 2nd Edition (New York, NY: John Wiley &amp; Sons, 2010). Chapter 12. 
+An Introduction to Securitization.  
+  
+ 
+77</div>
+      <div class="score">Correct answer: <span class="ok">B</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q23.</strong> <span class="stem">Portfolio construction technique &amp; risk control — which is correct?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q23" value="A"> A. Quadratic programming uses more risk params but more noise</label>
+      <label class="opt"><input type="radio" name="q23" value="B"> B. Screening ranks by risk-adjusted alpha; no extra risk controls</label>
+      <label class="opt"><input type="radio" name="q23" value="C"> C. Stratification over/underweights categories by risk</label>
+      <label class="opt"><input type="radio" name="q23" value="D"> D. Linear programming focuses on pair-wise correlations</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">The risk committee of an equity mutual fund is reviewing a portfolio construction 
+technique proposed by a new portfolio manager who has recently been allocated 
+capital to manage. The fund typically grants its portfolio managers flexibility in 
+selecting and implementing appropriate portfolio construction procedures but 
+requires that any methodology adopted fulfill key risk control objectives set by the 
+firm. Which of the following is correct regarding  a portfolio construction technique 
+and its approach to risk control?  
+ A The quadratic programming technique takes into account additional risk parameters 
+compared to other major portfolio construction techniques but also requires more 
+inputs, which leads to more noise.  
+ B The screening technique ranks stocks by risk -adjusted alpha but it does not apply 
+any additional risk control measures such as weighting the selected stocks by their 
+relative capitalization.  
+ C The stratification technique splits the list of stocks into categories and maintains risk 
+control by overweighting the categories with lower risks and underweighting the 
+categories with higher risks.  
+ D The linear programming technique focuses on the pair -wise correlations of stocks 
+rather than characterizing each stock along multiple dimensions of risk such as size, 
+industry, volatility, or beta.  
+ Correct 
+Answer  A 
+ Explanation  A is correct. Quadratic programming requires many more inputs than other portfolio 
+construction techniques because it entails estimating not only alpha but also 
+volatilities and pair -wise correlations between all assets in a portfolio as well as 
+transactio n costs. Quadratic programming is a powerful process but given the large 
+number of inputs and the less than perfect nature of most data, it introduces the 
+potential for noise and poor calibration.  
+ 
+B is incorrect. Screening ranks stocks by alpha (not risk -adjusted alpha). It strives 
+for risk control by choosing a sufficient number of stocks that meet the screening 
+parameters and by weighting them (equal -weighting or capitalization -weighting) to 
+avoid  concentrations in any particular stock. However, screening does not 
+necessarily select stocks evenly across sectors and can ignore entire sectors or 
+classes of stocks if they do not pass the screen. Therefore, risk control in a 
+screening process is fragme ntary at best.  
+ 
+C is incorrect. It is true that stratification separates stocks into categories (for 
+example, economic sectors). It implements risk control by ensuring that the 
+weighting in each sector matches the benchmark weighting. However, it does not 
+allow for overwe ighting one specific category over another.  
+ 
+D is incorrect.  The linear programming approach characterizes stocks along 
+dimensions of risk, e.g., industry, size, volatility, and beta. The linear program does 
+not require that these dimensions distinctly and exclusively partition the stocks. We 
+can ch aracterize stocks along all of these dimensions. The objective of the linear 
+program is to maximize the portfolio’s alpha less transaction costs, while remaining 
+close to the benchmark portfolio in the risk control dimensions.  
+ Section  Risk Management and Investment Management  
+ 
+80 
+  Learning 
+Objective  Evaluate the strengths and weaknesses of the following portfolio construction 
+techniques: screens, stratification, linear programming, and quadratic programming.  
+ Reference  Richard Grinold and Ronald Kahn, Active Portfolio Management: A Quantitative 
+Approach for Producing Superior Returns and Controlling Risk, 2nd Edition (New 
+York: McGraw -Hill, 2000). Chapter 14 - Portfolio Construction.  
+  
+ 
+81</div>
+      <div class="score">Correct answer: <span class="ok">A</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q31.</strong> <span class="stem">Backtesting VaR — most appropriate returns sets?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q31" value="A"> A. Cleaned vs actual total returns</label>
+      <label class="opt"><input type="radio" name="q31" value="B"> B. Actual total returns vs hypothetical (frozen) returns</label>
+      <label class="opt"><input type="radio" name="q31" value="C"> C. Hypothetical (frozen) vs cleaned returns</label>
+      <label class="opt"><input type="radio" name="q31" value="D"> D. Trading returns (net fees) vs hypothetical actual</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">An analyst at bank LKS has been asked to validate the bank’s VaR model through 
+backtesting. The analyst uses two sets of returns data to generate results of 
+predicted and actual losses that can be compared in the validation process. Which 
+of the following correctly describes the two most appropriate sets of returns data to 
+use in backtesting?  
+ A The cleaned returns, which are the actual returns minus any profit and loss from 
+intraday trades, and the actual returns, which correspond to the total returns on the 
+bank’s trading portfolio  
+ B The actual returns, which correspond to the total return on the bank’s trading 
+portfolio, and the hypothetical returns, which represent the returns obtained from 
+freezing the starting positions in the bank’s trading portfolio  
+ C The hypothetical returns, which represent the returns obtained from freezing the 
+starting positions in the bank’s trading portfolio, and the cleaned returns, which are 
+the actual returns minus any profit and loss from intraday trades  
+ D The trading returns, which are the actual returns minus any fees and commissions, 
+and the hypothetical returns, which represent the actual returns obtained from 
+freezing the starting positions in the bank’s trading portfolio  
+ Correct 
+Answer  B 
+ Explanation  B is correct. Ideally, the analyst will use both the actual and hypothetical returns for 
+backtesting since both yield informative comparisons. If the model passes 
+backtesting with hypothetical but not actual returns, the problem in the model lies 
+with intr aday trading. If the model does not pass backtesting with hypothetical 
+returns, the modelling methodology should be re -examined.  
+ 
+A is incorrect. The descriptions of the cleaned returns are not correct, and these are 
+not the correct two sets of returns that the analyst should use. Cleaned returns will 
+also subtract any fees, commissions, net interest margin from actual returns. The 
+correct definition of cleaned returns can sometimes be used as an approximation of 
+hypothetical returns, but not the incorrectly defined returns stated h ere. 
+ 
+C is incorrect. These are not the correct two sets of returns that the analyst should 
+use, and the description of cleaned returns is incorrect.  
+ 
+D is incorrect. There is not a return set that is called trading returns.  
+ Section  Market Risk Measurement and Management  
+ Learning 
+Objective  Describe backtesting and exceptions and explain the importance of backtesting VaR 
+models.  
+ Reference  Phillipe Jorion, Value at Risk: The New Benchmark for Managing Financial Risk, 
+Third Edition. Excerpt of Chapter 6: Backtesting VaR  
+  
+ 
+91</div>
+      <div class="score">Correct answer: <span class="ok">B</span></div>
+    </details>
+  </div></div>
+
+  <div class="card"><div class="content">
+    <div><strong>Q33.</strong> <span class="stem">Weighted HS approaches — which statement is correct?</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q33" value="A"> A. Correlation-weighted HS scales returns by corr_now/corr_hist</label>
+      <label class="opt"><input type="radio" name="q33" value="B"> B. Filtered HS handles clustering; asymmetric impacts</label>
+      <label class="opt"><input type="radio" name="q33" value="C"> C. Volatility-weighted HS adjusts returns upward when current vol &lt; LT avg</label>
+      <label class="opt"><input type="radio" name="q33" value="D"> D. Age-weighted HS linearly decays information value</label>
+    </div>
+    <details>
+      <summary>Official solution</summary>
+      <div class="official">A junior risk analyst is asked to prepare a report comparing the various weighted 
+historical simulation (HS) approaches. The analyst focuses on the ways the different 
+HS approaches adjust the returns observed in the data set. Which of the following 
+statements is correct for the analyst to make?  
+ A The correlation -weighted HS approach adjusts the return observations by 
+multiplying each return by the current correlation divided by the historical 
+correlation.  
+ B The filtered HS approach accommodates volatility clustering and allows positive and 
+negative returns to impact volatility differently.  
+ C The volatility -weighted HS approach adjusts returns upward when the current 
+volatility is below the long -term average volatility.  
+ D The age -weighted HS approach assumes that the value of the information 
+contained in a return observation declines in a linear manner starting from the date 
+it is first observed.  
+ Correct 
+Answer  B 
+ Explanation  B is correct. Filtered historical simulation accommodates conditionally changing 
+volatility, volatility clustering, and allows for the “leverage effect”, a phenomenon 
+where positive and negative returns have differing impacts on volatility.  
+ 
+A is incorrect. The correlation -weighted historical simulation approach uses a 
+variance -covariance matrix to adjust the returns in the data set. This is more 
+complex than the volatility -weighted approach, which simply multiplies each return 
+by the current volatility estimate divided by the historical volatility estimate.  
+ 
+C is incorrect. Volatility -weighted HS increases (decreases) a historical return 
+observation if the current forecast of volatility is greater (less ) than the historical 
+forecast of volatility corresponding with the historical return observation.  
+ 
+D is incorrect. Age -weighted HS allows the risk management practitioner to choose 
+a value of lambda that represents the exponential rate of decay in the weight given 
+to an observation as it ages. This approach does not assume that the decay is 
+linear.  
+ Section  Market Risk Measurement and Management  
+ Learning 
+Objective  Compare and contrast the age -weighted, the volatility -weighted, the correlation -
+weighted, and the filtered historical simulation approaches.  
+ Reference  “Kevin Dowd, Measuring Market Risk, 2nd Edition (West Sussex, UK: John Wiley &amp; 
+Sons, 2005).  Chapter 4. Non -parametric Approaches  
+  
+ 
+94</div>
+      <div class="score">Correct answer: <span class="ok">B</span></div>
+    </details>
+  </div></div>
+
+  </div>
+</div>
+
+<!-- Import modal -->
+<div class="modal" id="modal">
+  <div class="box">
+    <h3>Import full questions</h3>
+    <p class="help">Paste one or more question blocks in this format:
+
+12. Your full question text across any lines…
+
+A. option text…
+B. option text…
+C. option text…
+D. option text…
+
+(Answer: C)  ← optional; if omitted, we’ll use the official key for known numbers.
+
+We auto-attach official explanations for known numbers (1,2,3,4,5,10,11,13,14,15,18,21,23,31,33).</p>
+    <textarea id="paste"></textarea>
+    <div style="margin-top:8px; display:flex; gap:8px;">
+      <button class="btn" id="parse">Parse & Preview</button>
+      <button class="btn" id="close">Close</button>
+    </div>
+    <div class="help" id="preview"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  if (location.search.indexOf('fallback=1') !== -1) { return; }
+
+  var ua = navigator.userAgent || '';
+  var iab = /(FBAN|FB_IAB|Instagram|Line|Twitter|LinkedIn|WhatsApp)/i.test(ua);
+  if (iab) document.getElementById('iab').className = 'banner';
+
+  // Fallback data (abstracts) + official answers/explanations
+  var FALLBACK = [{"number": 1, "stem": "A risk consultant is assessing a small bank\u2019s liquidity risk profile. Which trend is the strongest early warning signal?", "options": {"A": "A decrease in peers\u2019 stock prices (not the bank\u2019s)", "B": "An increase in available credit lines from other FIs", "C": "Widening spreads on the bank\u2019s issued debt and CDS", "D": "Significant asset growth funded by stable liabilities"}, "answer": "C", "official": "A risk consultant is assessing a small bank\u2019s liquidity risk profile. While reviewing a \npresentation produced by the bank, the consultant comes across a list of early \nwarning indicators used to signal potentially heightened liquidity risk. Which of the \nfollowing trends should  the consultant consider as the strongest warning signal for \npotential liquidity risk at the bank?  \n A A decrease in the stock price of some of the bank\u2019s peers but not in the stock price \nof the bank itself  \n B An increase in available credit lines received from other financial institutions.  \n C Widening spreads on the bank\u2019s issued debt and credit default swap s \n D Significant asset growth funded by an increase in stable liabilities  \n Correct \nAnswer  C \n Explanation  C is correct. Wider spreads indicate a loss of market confidence in the bank and a \nhigher cost of funding.  \n \nA is incorrect. A stronger  early -warning  indicator (EWI) for the bank would be a \ndecrease in stock price of the bank relative to its peers.  \n \nB is incorrect. A decrease, not an increase, in available credit is problematic for \nliquidity.  \n \nD is incorrect. Rapid asset growth funded by volatile liabilities would be more \nproblematic.  \n Section  Liquidity and Treasury Risk  \n Learning \nObjective  Evaluate the characteristics of sound Early Warning Indicators (EWI) measures.  \n Reference  Shyam Venkat, Stephen Baird, Liquidity Risk Management (John Wiley & Sons, \n2016). Chapter 6 - Early Warning Indicators  \n  \n \n51"}, {"number": 2, "stem": "A risk manager estimates 1-day 95% VaR under normal and lognormal assumptions. Which is correct?", "options": {"A": "Normal 1.63%, Lognormal 1.76%", "B": "Normal 2.69%, Lognormal 2.88%", "C": "Normal 2.74%, Lognormal 2.92%", "D": "Normal 3.26%, Lognormal 3.48%"}, "answer": "C", "official": "A risk manager is estimating the market risk of a portfolio using both the arithmetic \nreturns with normal distribution assumptions and the geometric returns with \nlognormal distribution assumptions. The manager gathers the following data on the \nportfolio:  \n \n\u2022 Annualized average of arithmetic returns: 16%  \n\u2022 Annualized standard deviation of arithmetic returns: 27%  \n\u2022 Annualized average of geometric returns: 13%  \n\u2022 Annualized standard deviation of geometric returns: 29%  \n\u2022 Current portfolio value: EUR 5,200,000  \n\u2022 Trading days in a year: 252  \n \nAssuming both daily arithmetic returns and daily geometric returns are serially \nindependent, which of the following statements is correct?  \n A The 1 -day normal 95% VaR is equal to 1.63% and the 1 -day lognormal 95% VaR is \nequal to 1.76%.  \n B The 1 -day normal 95% VaR is equal to 2.69% and the 1 -day lognormal 95% VaR is \nequal to 2.88%.  \n C The 1 -day normal 95% VaR is equal to 2.74% and the 1 -day lognormal 95% VaR is \nequal to 2.92%.  \n D The 1 -day normal 95% VaR is equal to 3.26% and the 1 -day lognormal 95% VaR is \nequal to 3.48%.  \n Correct \nAnswer  C \n Explanation  1-day normal 95% VaR = -[(0.16/252) -1.645*0.27/sqrt(252)] = 2.74%  \n1-day lognormal 95% VaR = 1 -exp[(0.13/252) -0.29*1.645/sqrt(252)] = 2.92%  \n Section  Market Risk Measurement and Management  \n Learning \nObjective  Estimate VaR using a parametric approach for both normal and lognormal return \ndistributions.  \n Reference  Kevin Dowd, Measuring Market Risk, 2nd Edition (West Sussex, England: John \nWiley & Sons, 2005). Chapter 3 - Estimating Market Risk Measures: An Introduction \nand Overview  \n  \n \n52"}, {"number": 3, "stem": "Operational resilience best practice for important business services at a fast-growing brokerage?", "options": {"A": "Increase sales incentives", "B": "Consolidate HR/payroll", "C": "Hold more op-risk capital", "D": "Increase trading platform bandwidth + remote backup"}, "answer": "D", "official": "A UK -based retail brokerage firm has recently experienced rapid growth through a \nseries of acquisitions and plans to improve its operational resilience in order to \ncomply with new requirements issued by national regulators. The CRO asks an \noperational risk manager to assess best practices in this area and to suggest \npotential actions that the firm should take to meet this objective. Which of the \nfollowing actions would be most appro priate for the manager to recommend in order \nto comply with the regulatory guidelines concerning operational resilience for \nimportant business services?  \n A Increase the existing performance incentives for the firm\u2019s brokers and sales \nrepresentatives to further enhance their productivity.  \n B Reduce costs by consolidating the human resources and payroll functions of the \nacquired firms into a single firm -wide process.  \n C Reserve additional economic capital for operational risk to provide an incremental \ncapital cushion against potentially extreme operational losses.  \n D Increase the bandwidth capacity for the firm\u2019s equity trading platform and procure \nremote backup capabilities so the platform can continue to function during an \noutage.  \n Correct \nAnswer  D \n Explanation  D is correct. Operational resilience relates to the ability of firms and the financial \nsector as a whole to prevent, adapt, respond to, recover from, and learn from \noperational disruptions. Importantly, regulators view operational resilience from the \nperspective of \u201cimp ortant business services\u201d which would cause intolerable levels of \nharm to consumers or market integrity if they are disrupted. The firm\u2019s trading \nplatform is an example of an important business service and as such these actions \nshould improve its resilienc e and help to comply with regulatory expectations.  \n \nA is incorrect. Increasing internal performance incentives does not necessarily \nincrease the ability of the firm\u2019s ability to deliver its processes reliably.  \n \nB is incorrect. While consolidating costs from multiple systems might be efficient, \nhuman resources and payroll are not customer facing systems and improvements to \nthem would not benefit customers or market integrity.  \n \nC is incorrect. Reserving additional economic capital for operational risk, while \npotentially beneficial for risk management purposes, does not directly improve the \nability of any of the firm\u2019s important business services to become more resilient to \npotential disruptions.  \n Section  Operational risk and resilience  \n Learning \nObjective  Describe operational resilience, identify the elements of an operational resilience \nframework, and summarize regulatory expectations for operational resilience.  \n Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New \nYork, NY: Pearson, 2022).  \nChapter 1 \u2013 Introduction to Operational Risk and Resilience  \n  \n \n53"}, {"number": 4, "stem": "Basel II/III operational risk governance improvement when adopting SA?", "options": {"A": "Outsource to replace internal controls", "B": "Model internal loss distribution for regulatory capital", "C": "Require independent review of op-risk framework", "D": "Risk mgmt function owns risk exposures in lines"}, "answer": "C", "official": "The board of directors of a midsize bank has recommended that the bank improve \nits processes for managing operational risk. The CEO asks an enterprise risk \nmanager to review the bank\u2019s tools and processes for managing operational risk \nand to suggest improv ements that are consistent with Basel II and Basel III \nguidelines for operational risk governance. The bank also plans to adopt the new \nBasel III standardized approach (SA) to determine its regulatory capital for \noperational risk. Which of the following ac tions should the manager recommend that \nthe bank take?  \n A Use third -party outsourcing agreements to replace most internal controls performed \nby senior managers and business line managers.  \n B Develop an internal approach to model the distribution of operational risk losses and \nuse it to determine the bank\u2019s regulatory capital.  \n C Require an independent review of the bank\u2019s operational risk management \nframework.  \n D Designate the risk management function as the primary owner of risk exposures \nwithin each business line.  \n Correct \nAnswer  C \n Explanation  C is correct. The board of directors of a bank should ensure that the bank\u2019s \nframework is subject to independent review by audit or other appropriately trained \nparties.  \n \nA is incorrect. Banks should view risk transfer tools, such as outsourcing and \ninsurance, as complementary to a process of thorough internal operational risk \ncontrols. Outsourcing should not be viewed as a replacement for internal controls or \nto relieve ma nagement of the responsibility to manage operational risk. In addition, \noutsourcing can actually introduce operational risk to the bank.  \n \nB is incorrect. The standardized approach does not require the use of an internal \nmodel, and in fact, the new Basel recommendation of the standardized approach for \nall banks phased out the earlier Advanced Measurement Approaches, in which \nsome large banks developed internal models to determine their regulatory capital.  \n \nD is incorrect. Risk owners are those responsible for the consequences of the risks \nthey generate or supervise and, as such, their assessment and mitigation. This \nrefers to the business lines, which should serve as the primary owners of the risk \ntaken with in their business lines, and not the risk management function. Instead, the \nrisk management function should develop and maintain policies to manage \noperational risk, review the business lines\u2019 risk management activity and have the \npower to challenge the re levance and consistency of the business unit\u2019s \nimplementation of risk management controls. These responsibilities do not make the \nrisk management function the primary owner of the risk, however.  \n Section  Operational Risk and Resilience  \n Learning \nObjective  Explain the Basel regulatory expectations for the governance of an operational risk \nmanagement framework.  \n \n54 \n  Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New \nYork, NY: Pearson, 2022). Chapter 1 \u2013 Introduction"}, {"number": 5, "stem": "Liquidity transfer pricing (LTP) governance best practice: which is correct?", "options": {"A": "Reduce liquidity cushion costs via long-term funding", "B": "LTP for contingent obligations only after first drawdown", "C": "Pooled average cost is most accurate", "D": "LTP should reflect costs, benefits, and risks of bank as a whole"}, "answer": "A", "official": "A risk consultant has been hired by a bank to review and evaluate the bank\u2019s \ncurrent liquidity transfer pricing (LTP) policy and recommend changes to it. The \nconsultant reviews the governance of the LTP process and prepares a report based \non industry best practic es. Which of the following would be a correct \nrecommendation for the consultant to make?  \n A The real costs of the bank\u2019s liquidity cushion are best reduced through long -term \nfunding.  \n B LTP of contingent bank obligations, such as collateral calls and committed lines of \ncredit, can only be conducted after the first drawdown.  \n C A pooled average cost of funds approach is the most accurate LTP formula.  \n D A liquidity transfer price should reflect the costs, benefits, and risks of the bank as a \nwhole.  \n Correct \nAnswer  A \n Explanation  A is correct. The bank\u2019s liquidity cushion real costs are best reduced through long -\nterm funding.  \n \nB is incorrect. Contingent bank obligations such as collateral calls and committed \nlines of credit are assigned a liquidity transfer price when established.  \n \nC is incorrect. A matched -maturity marginal cost of funds approach is the most \naccurate transfer pricing formula.  \n \nD is incorrect. Liquidity transfer pricing should reflect the costs, benefits and risks of \nrespective businesses.  \n Section  Liquidity and Treasury Risk  \n Learning \nObjective  Discuss the process of liquidity transfer pricing (LTP) and identify be st practices for \nthe governance and implementation of an LTP process.  \n Reference  Joel Grant, 2011, \u201cLiquidity Transfer Pricing: A Guide to Better Practice,\u201d Occasional \nPaper, Financial Stability Board, Bank for International Settlements  \n  \n \n55"}, {"number": 10, "stem": "Operational loss reporting after hurricane destroyed branches; insurance later pays part. Which is correct?", "options": {"A": "Report gross loss, exclude insurance settlement", "B": "Include opportunity costs of lost business", "C": "Include legal costs to obtain rebuild permits", "D": "Report as market risk, not operational"}, "answer": "C", "official": "A bank owned five retail branch buildings that were destroyed in a hurricane. \nSeveral months later, the bank received a settlement payment from its insurance \ncompany that covered a portion of the value of the buildings. A risk manager is \npreparing an opera tional risk incident report of this loss for the national regulator \nand wants to ensure that all the appropriate costs are included in the report and that \nthe reporting process meets best industry practices. Which of the following \nstatements correctly desc ribes how the losses from this event should be reported?  \n A The report should include the gross loss incurred as a result of the event, but not \nthe settlement payment received from the insurance company.  \n B The reported loss should include an estimate of the opportunity costs of banking \nbusiness lost at the affected branches.  \n C The reported loss should include the legal costs paid to obtain construction permits \nto rebuild the destroyed branch buildings.  \n D The losses should be reported as a market risk event rather than an operational risk \nevent because they resulted in a reduction of the value of the bank\u2019s real estate \nportfolio.  \n Correct \nAnswer  C \n Explanation  C is correct. Regulators generally only require the recording of losses directly \nidentifiable as negative financial effects of operational incidents. Known legal costs \nincurred as a result of the loss are an example of direct financial losses and should \nbe included as part of the report.  \n \nA is incorrect. The payment from the insurance company is considered a recovery \nand should be included in the report.  \n \nB is incorrect. Only direct costs are required to be reported to the regulator. The \nforegone revenues due to the destroyed buildings cannot be directly quantified as a \ncost incurred by the bank and therefore are not required to be included in the report. \nGenerally, estimates of foregone revenues due to operational loss events do not \nqualify to be included in loss reports because they are not direct costs or estimates \nsuch as a loss provision for expected costs in the future.  \n \nD is incorrect. Damage due to natural disasters is an operational risk, classified \nunder the Damage to Physical Assets category, and should not be classified as \nmarket risk. Also, even in cases where operational risk is more directly related to \nmarket risk  (such as an unintentional error in booking a position that results in a \nmarket risk loss), the \u201cboundary event\u201d between operational risk and market risk \nshould be classified as an operational risk.  \n Section  Operational Risk and Resilience  \n Learning \nObjective  Explain best practices for the collection of operational loss data and reporting of \noperational loss incidents, including regulatory expectations.  \n \n61 \n  Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New \nYork, NY: Pearson, 2022). Chapter 4 \u2013 Risk Measurement and Assessment"}, {"number": 11, "stem": "High-rate, flat curve; legacy low-yield Treasuries; record profitability. Maintain total income \u2014 best strategy?", "options": {"A": "Barbell", "B": "Carry trade", "C": "Ride the curve", "D": "Tax swap"}, "answer": "D", "official": "A bank treasurer is seeking to identify the most appropriate investment maturity \nstrategy to apply considering the status of its balance sheet and the economic \nconditions it is currently facing. The treasurer gathers the following information:  \n \n\u2022 The bank faces a high interest rate environment with a flat yield curve.  \n\u2022 The bank\u2019s asset mix includes a high proportion of US Treasury bonds \npurchased years ago when interest rates were significantly lower.  \n\u2022 The bank has a high proportion of revenues from loans and anticipates a \nrecord high level of profitability this year.  \n \nWhich of the following strategies would be the most appropriate for the bank to take \nin order to maintain its current level of total income?  \n A Barbell strategy  \n B Carry trade  \n C Riding the yield curve  \n D Tax swap  \n Correct \nAnswer  D \n Explanation  D is correct. The bank can sell its US Treasury bonds to trigger losses and reinvest \nin higher yielding US Treasury bonds. Likewise, the record profitability will offset the \nbond sale losses and through both thereby maintain its current level of total income.  \n \nA is incorrect. A barbell strategy is utilized when a bank has two concerns: short -\nterm liquidity and income.  \n \nB is incorrect. Carry trade is not effective when the yield curve is flat because it \ninvolves borrowing funds at the short end of the yield curve and investing funds at \nthe long end of the curve to capture the higher interest rate.  \n \nC is incorrect. Riding the Yield Curve will increase income to the bank as securities \npreviously purchased are later sold as the time to maturity declines in combination \nwith moving down an upward sloping yield curve. Since the yield curve is flat this \nstrategy is not appropriate.  \n Section  Liquidity and Treasury Risk  \n Learning \nObjective  Apply investment maturity strategies and maturity management tools based on the \nyield curve and duration.  \n Reference  Peter Rose, Sylvia Hudgins, Bank Management & Financial Services, 9th Edition \n(New York, NY: McGraw -Hill, 2013).  Chapter 10. The Investment Function in \nFinancial -Services Management  \n  \n \n62"}, {"number": 13, "stem": "Which is correct regarding FRTB evolution vs Basel I/II.5?", "options": {"A": "FRTB requires firm-wide market risk (not desk)", "B": "FRTB encourages universal internal models", "C": "FRTB uses single 10-day liquidity horizon", "D": "FRTB uses stressed ES (vs VaR / stressed VaR before)"}, "answer": "D", "official": "A regulatory analyst at a large multinational bank is examining regulatory \nrequirements the bank must comply with under the Basel Committee\u2019s FRTB \nguidelines. The analyst explores how the FRTB guidelines evolved from the Basel I \nand Basel II.5 frameworks as well as the instructions for applying the guidelines. \nWhich of the following is correct regarding th e FRTB?  \n A While Basel I and Basel II.5 allowed market risk to be calculated at the trading desk \nlevel, FRTB requires that market risk be calculated on a firm -wide basis.  \n B While Basel I and Basel II.5 emphasized the use of a standardized approach to \ncalculating market risk, FRTB encourages each bank to develop and rely on an \ninternal models approach.  \n C FRTB standardizes the liquidity horizon used for all risk factors in the market risk \ncapital calculation as 10 days, rather than the different horizons used in Basel I and \nBasel II.5.  \n D FRTB requires that the stressed ES measure be used in determining market risk \ncapital, rather than the VaR and stressed VaR measures that were used in Basel I \nand Basel II.5, respectively.  \n Correct \nAnswer  D \n Explanation  D is correct. The Basel committee has moved from the VaR and stressed VaR \nmeasures used in Basel I and Basel II.5 to the stressed ES measure used in FRTB.  \n \nA is incorrect. The reasoning is reversed. FRTB allows market risk to be calculated \nat the trading desk level.  \n \nB is incorrect. The FRTB is a culmination of Basel committee efforts to place less \nreliance on internal models approach. Under FRTB, all banks must calculate market \nrisk capital using a standardized approach, even if they have been approved to use \nan inter nal models approach.  \n \nC is incorrect. The FRTB introduces 5 different liquidity horizons that are better \nmatched to the liquidity horizons of different risk factors than the earlier 10 -day \nhorizons used in Basel I and Basel II.5.  \n Section  Market Risk Measurement and Management  \n Learning \nObjective  Describe the changes to the Basel framework for calculating market risk capital \nunder the Fundamental Review of the Trading Book (FRTB) and the motivations for \nthese changes.  \n Reference  John C. Hull, Risk Management and Financial Institutions, 6th Edition (Hoboken, \nNJ: John Wiley & Sons, 2023). Chapter 18. Fundamental Review of the Trading \nBook  \n  \n \n66"}, {"number": 14, "stem": "Model descriptions: Ho-Lee vs CIR. Which is correct?", "options": {"A": "Ho-Lee drift constant", "B": "Ho-Lee negative drift when r above mean", "C": "CIR basis-point vol \u221d sqrt(r)", "D": "CIR vol declines exponentially to constant"}, "answer": "C", "official": "The CRO of a hedge fund asks the risk team to develop a term -structure model for \nfitting interest rates that is appropriate to use in the fund\u2019s options pricing practice. \nThe risk team is evaluating a Ho -Lee model with time -dependent drift, and a Cox -\nInger soll-Ross model with time -dependent volatility. Which of the following is a \ncorrect description of the specified model?  \n A In the Ho -Lee model, the drift of the interest rate process is presumed to be \nconstant.  \n B In the Ho -Lee model, when the short -term rate is above its long -run equilibrium \nvalue, the drift is presumed to be negative.  \n C In the Cox-Ingersoll -Ross model, the basis -point volatility of the short -term rate is \npresumed to be proportional to the square root of the rate.  \n D In the Cox -Ingersoll -Ross model, the volatility of the short -term rate is presumed to \ndecline exponentially to a constant long -run level.  \n Correct \nAnswer  C \n Explanation  C is correct. In the CIR model, the basis -point volatility of the short rate is not \nindependent of the short rate as other simpler models assume. The annualized \nbasis - point volatility equals \ud835\udf0e*sqrt(r). Short -term rate in the CIR model cannot be \nnegative because of the combined property that (i) basis -point volatility equals zero \nwhen short -term rate is zero, and (ii) the drift is positive when the short -term rate is \nzero.  \n \nA is incorrect. In the Ho -Lee model, the drift of the interest rate process is presumed \nto be time -varying.  \n \nB is incorrect. No long -run equilibrium value is defined in the Ho -Lee model.  \n \nD is incorrect. The volatility of the short -term rate is assumed to be proportional to \nthe square root of the short -rate in the CIR model.  \n Section  Market Risk Measurement and Management  \n Learning \nObjective  Describe methods for addressing the possibility of negative short -term rates in term \nstructure models.  \n \nConstruct a short -term rate tree under the Ho -Lee Model with time -dependent drift.  \n \nDescribe the short -term rate process under the Cox -Ingersoll -Ross (CIR) and \nlognormal models.  \n Reference  Bruce Tuckman and Angel Serrat, Fixed Income Securities, 3rd Edition (Hoboken, \nNJ: John Wiley & Sons, 2011). Chapter 9: The Art of Term Structure Models: Drift  \n \nBruce Tuckman and Angel Serrat, Fixed Income Securities, 3rd Edition (Hoboken, \nNJ: John Wiley & Sons, 2011). Chapter 10: The Art of Term Structure Models: \nVolatility and Distribution  \n  \n \n67"}, {"number": 15, "stem": "Swiss cheese model for transaction processing risk \u2014 expected impact?", "options": {"A": "Single control failure directly causes loss", "B": "Every layer must fail for loss to occur", "C": "Failure probabilities dependent across layers", "D": "Extreme losses \u2193, small losses \u2191"}, "answer": "B", "official": "An operational risk manager is presenting to a group of representatives from \nfinancial institutions on the advantages and disadvantages of different approaches \nfirms use to manage operational risk. The manager provides an example of a \nfinancial institution that uses the Swiss cheese model as a control structure to \nmanage the risk of operational losses due to incorrect transaction processing. \nWhich of the following correctly describes an expected impact of the firm\u2019s use of \nthe Swiss cheese model?  \n A Controls are structured in a way that a failure of a single key control would directly \nresult in an operational loss.  \n B Controls are structured in a way that every layer of controls would have to fail in \norder for an operational loss to occur.  \n C When using this model, the probability of each subsequent control failure is \ndependent on whether a previous control for the same process failed.  \n D By using this model, the probability of an extreme operational loss decreases \nsignificantly but the probability of small operational losses increases.  \n Correct \nAnswer  B \n Explanation  B is correct. The Swiss cheese model describes the layering of multiple controls, in \nwhich control weaknesses in each layer appear like holes in a slice of Swiss cheese \nand act like their position constantly changes. In this model, all the control layers \nwould have to fail simultaneously (i.e. the holes in all layers would need to be \naligned) in order for an operational loss to result.  \n \nA is incorrect. The multiple control layers in a Swiss cheese framework imply that a \nfailure of one control does not automatically result in a loss, since other control \nlayers would need to fail too.  \n \nC is incorrect. Controls should be structured so that the probability of failure of \ndifferent controls should be independent. While a decreasing probability of \nsubsequent control failures would be beneficial, in practice achieving this might not \nbe realist ic. \n \nD is incorrect. The controls are assumed to be independent, and given this structure \nin which multiple controls must fail for an operational loss to occur, the probability of \nboth smaller and larger losses is likely to decrease after the model is implement ed. \n Section  Operational Risk and Resilience  \n Learning \nObjective  Describe the use of factor -based models that quantitatively assess operational risk, \nand explain the application of the Swiss cheese model and the bowtie tool.  \n Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New \nYork, NY: Pearson, 2022).  Chapter 4 \u2013 Risk Measurement and Assessment  \n  \n \n68"}, {"number": 18, "stem": "Component VaR of stock T in a CAD 248m portfolio (\u03c3_p=16%, \u03c3_T=13%, \u03c1=0.45), 1y 95% normal.", "options": {"A": "0.096m", "B": "1.444m", "C": "2.041m", "D": "3.948m"}, "answer": "B", "official": "A risk manager is evaluating the risks of a portfolio of stocks. Currently, the portfolio \nis valued at CAD 248 million and contains CAD 15 million in stock T. The \nannualized standard deviations of returns of the overall portfolio and of stock T are \n16% and 13%, respectively. The correlation of returns between the portfolio and \nstock T is 0.45. Assuming the risk analyst uses a 1 -year 95% VaR and the returns \nare normally distributed, what is the component VaR of stock T?  \n A CAD 0.096 million  \n B CAD 1.444 million  \n C CAD 2.041 million  \n D CAD 3.948 million  \n Correct \nAnswer  B \n Explanation  B is correct.  \n \nThe component VaR for stock T (CVaR T) can be presented as:  \nCVaR T = VaR T*\uf072T,p, \nwhere  \nVaR T = VaR of stock T  \n\uf072T,p = correlation coefficient between stock T and the portfolio.  \n \nLet;  \nwT represent the value of stock T,  \n\u03c3T  represent the standard deviation of stock T returns, and  \n\u03b1(95%) represent the 95% confidence factor for the VaR estimate, which is 1.645.  \nHence,  \nVaR T = w T*\u03c3T*\u03b1(95%) = CAD 15 million x 0.13 x 1.645 = CAD 3.208 million.  \nTherefore,  \nCVaR T = \uf072T,p*VaRT = 0.45 x 3.208 = CAD 1.444 million.  \n \nA is incorrect. 0.096 is the marginal VaR of stock T, calculated as follows: \n(0.45*0.13/0.16)*1.645*0.16. Marginal VaR measure is unitless.  \n \nC is incorrect. CAD 2.041 million is the component VaR of stock T if the manager \nincorrectly uses the 99% VaR, i.e., 15*0.13*2.326*0.45.  \n \nD is incorrect. CAD 3.948 million is the incremental VaR of stock T (assuming that \nthe volatility of the portfolio without stock T remains 16% and the correlation of \nreturns between stock T and the portfolio without stock T is 0.45). It is simply the \nweigh t of stock T in the portfolio multiplied by the portfolio VaR, i.e. \n(15/248)*(248*0.16*1.645).  \n Section  Risk Management and Investment Management  \n \n72 \n  Learning \nObjective  Define, calculate, and compare  the following portfolio VaR measures: diversified \nand undiversified portfolio VaR, individual VaR, incremental VaR, marginal VaR, \nand component VaR.  \n Reference  Philippe Jorion, Value -at-Risk: The New Benchmark for Managing Financial Risk, \n3rd Edition (New York, NY: McGraw -Hill, 2007). Chapter 7 - Portfolio Risk: \nAnalytical Methods  \n  \n \n73"}, {"number": 21, "stem": "Car loans securitization via SPV, revolving structure \u2014 which is correct?", "options": {"A": "Credit quality enhanced if issued principal > assets", "B": "SPV can fund cheaper if asset quality > bank", "C": "Revolving ignores prepayments; pays principal coupon-by-coupon", "D": "SPV issues multiple securitizations; priced by WAL & demand"}, "answer": "B", "official": "A bank is planning to securitize car loans using an SPV. The bank would sell the \nloans to an SPV through a \u201ctrue sale\u201d and the SPV would issue securities under a \n\u201crevolving securitization structure.\u201d As part of its planning, the bank is reviewing \ncharacteristics of securitization transactions in general as well as specific features \nthat are commonly incorporated into revolving structures. Which of the following \nstatements is correct?  \n A The credit quality of the securitized car loan assets would be enhanced if the \nprincipal value of securities issued is higher than the principal value of the assets.  \n B The SPV can provide the bank with a funding advantage if the credit quality of the \nsecuritized car loan assets is higher than the credit quality of the bank\u2019s balance \nsheet.  \n C Under a revolving structure, prepayment assumptions are not incorporated, which \ntypically results in principal amounts paid to investors on a coupon -by-coupon basis \nthroughout the life of the security.  \n D Under a revolving structure, the bank transfers the car loan assets to the SPV and \nthe SPV can issue multiple securitizations, which are priced and traded based on \nweighted -average life of the structure as well as on investor demand.  \n Correct \nAnswer  B \n Explanation  B is correct. One of the benefits of securitization for financial institutions is to obtain \ncheaper funding: the weighted average cost of the securitization may be lower than \nthe cost of the bank\u2019s current debt. This is often the case if the credit quality of the \nsecuritized assets is higher than the credit quality of the bank\u2019s balance sheet as a \nwhole.  \n \nA is incorrect. The statement incorrectly describes overcollateralization, which is an \nenhancement made to the assets that raises their credit quality. Specifically, the \ncredit quality of the securitized car loan assets would be raised during the credit \nrating process if the principal value of notes issued is lower (not higher) than the \nprincipal value of the assets.   \n \nC is incorrect. The statement describes an amortizing (pass -through) SPV structure \nand not a revolving SPV structure, which can provide principal payments in equal \ninstallments or as lump sum payments at maturity. However, it incorrectly states that \npre-payment assumptions are not incorporated.  \n \nD is incorrect. The first part of the statement describes the master trust SPV \nstructure, not the revolving structure, and the reference to WAL describes the \namortization structure.  \n Section  Credit Risk Measurement and Management  \n Learning \nObjective  Define securitization, describe the securitization process, and explain the role of \nparticipants in the process.  \n \nAnalyze the differences in the mechanics of issuing securitized products using a \ntrust versus a special purpose vehicle (SPV) and Distinguish between the three \nmain SPV structures: amortizing, revolving, and master trust.  \n \n76 \n  \nExplain the reasons for and the benefits of undertaking securitization.  \n Reference  Moorad Choudhry, Structured Credit Products: Credit Derivatives & Synthetic \nSecuritization, 2nd Edition (New York, NY: John Wiley & Sons, 2010). Chapter 12. \nAn Introduction to Securitization.  \n  \n \n77"}, {"number": 23, "stem": "Portfolio construction technique & risk control \u2014 which is correct?", "options": {"A": "Quadratic programming uses more risk params but more noise", "B": "Screening ranks by risk-adjusted alpha; no extra risk controls", "C": "Stratification over/underweights categories by risk", "D": "Linear programming focuses on pair-wise correlations"}, "answer": "A", "official": "The risk committee of an equity mutual fund is reviewing a portfolio construction \ntechnique proposed by a new portfolio manager who has recently been allocated \ncapital to manage. The fund typically grants its portfolio managers flexibility in \nselecting and implementing appropriate portfolio construction procedures but \nrequires that any methodology adopted fulfill key risk control objectives set by the \nfirm. Which of the following is correct regarding  a portfolio construction technique \nand its approach to risk control?  \n A The quadratic programming technique takes into account additional risk parameters \ncompared to other major portfolio construction techniques but also requires more \ninputs, which leads to more noise.  \n B The screening technique ranks stocks by risk -adjusted alpha but it does not apply \nany additional risk control measures such as weighting the selected stocks by their \nrelative capitalization.  \n C The stratification technique splits the list of stocks into categories and maintains risk \ncontrol by overweighting the categories with lower risks and underweighting the \ncategories with higher risks.  \n D The linear programming technique focuses on the pair -wise correlations of stocks \nrather than characterizing each stock along multiple dimensions of risk such as size, \nindustry, volatility, or beta.  \n Correct \nAnswer  A \n Explanation  A is correct. Quadratic programming requires many more inputs than other portfolio \nconstruction techniques because it entails estimating not only alpha but also \nvolatilities and pair -wise correlations between all assets in a portfolio as well as \ntransactio n costs. Quadratic programming is a powerful process but given the large \nnumber of inputs and the less than perfect nature of most data, it introduces the \npotential for noise and poor calibration.  \n \nB is incorrect. Screening ranks stocks by alpha (not risk -adjusted alpha). It strives \nfor risk control by choosing a sufficient number of stocks that meet the screening \nparameters and by weighting them (equal -weighting or capitalization -weighting) to \navoid  concentrations in any particular stock. However, screening does not \nnecessarily select stocks evenly across sectors and can ignore entire sectors or \nclasses of stocks if they do not pass the screen. Therefore, risk control in a \nscreening process is fragme ntary at best.  \n \nC is incorrect. It is true that stratification separates stocks into categories (for \nexample, economic sectors). It implements risk control by ensuring that the \nweighting in each sector matches the benchmark weighting. However, it does not \nallow for overwe ighting one specific category over another.  \n \nD is incorrect.  The linear programming approach characterizes stocks along \ndimensions of risk, e.g., industry, size, volatility, and beta. The linear program does \nnot require that these dimensions distinctly and exclusively partition the stocks. We \ncan ch aracterize stocks along all of these dimensions. The objective of the linear \nprogram is to maximize the portfolio\u2019s alpha less transaction costs, while remaining \nclose to the benchmark portfolio in the risk control dimensions.  \n Section  Risk Management and Investment Management  \n \n80 \n  Learning \nObjective  Evaluate the strengths and weaknesses of the following portfolio construction \ntechniques: screens, stratification, linear programming, and quadratic programming.  \n Reference  Richard Grinold and Ronald Kahn, Active Portfolio Management: A Quantitative \nApproach for Producing Superior Returns and Controlling Risk, 2nd Edition (New \nYork: McGraw -Hill, 2000). Chapter 14 - Portfolio Construction.  \n  \n \n81"}, {"number": 31, "stem": "Backtesting VaR \u2014 most appropriate returns sets?", "options": {"A": "Cleaned vs actual total returns", "B": "Actual total returns vs hypothetical (frozen) returns", "C": "Hypothetical (frozen) vs cleaned returns", "D": "Trading returns (net fees) vs hypothetical actual"}, "answer": "B", "official": "An analyst at bank LKS has been asked to validate the bank\u2019s VaR model through \nbacktesting. The analyst uses two sets of returns data to generate results of \npredicted and actual losses that can be compared in the validation process. Which \nof the following correctly describes the two most appropriate sets of returns data to \nuse in backtesting?  \n A The cleaned returns, which are the actual returns minus any profit and loss from \nintraday trades, and the actual returns, which correspond to the total returns on the \nbank\u2019s trading portfolio  \n B The actual returns, which correspond to the total return on the bank\u2019s trading \nportfolio, and the hypothetical returns, which represent the returns obtained from \nfreezing the starting positions in the bank\u2019s trading portfolio  \n C The hypothetical returns, which represent the returns obtained from freezing the \nstarting positions in the bank\u2019s trading portfolio, and the cleaned returns, which are \nthe actual returns minus any profit and loss from intraday trades  \n D The trading returns, which are the actual returns minus any fees and commissions, \nand the hypothetical returns, which represent the actual returns obtained from \nfreezing the starting positions in the bank\u2019s trading portfolio  \n Correct \nAnswer  B \n Explanation  B is correct. Ideally, the analyst will use both the actual and hypothetical returns for \nbacktesting since both yield informative comparisons. If the model passes \nbacktesting with hypothetical but not actual returns, the problem in the model lies \nwith intr aday trading. If the model does not pass backtesting with hypothetical \nreturns, the modelling methodology should be re -examined.  \n \nA is incorrect. The descriptions of the cleaned returns are not correct, and these are \nnot the correct two sets of returns that the analyst should use. Cleaned returns will \nalso subtract any fees, commissions, net interest margin from actual returns. The \ncorrect definition of cleaned returns can sometimes be used as an approximation of \nhypothetical returns, but not the incorrectly defined returns stated h ere. \n \nC is incorrect. These are not the correct two sets of returns that the analyst should \nuse, and the description of cleaned returns is incorrect.  \n \nD is incorrect. There is not a return set that is called trading returns.  \n Section  Market Risk Measurement and Management  \n Learning \nObjective  Describe backtesting and exceptions and explain the importance of backtesting VaR \nmodels.  \n Reference  Phillipe Jorion, Value at Risk: The New Benchmark for Managing Financial Risk, \nThird Edition. Excerpt of Chapter 6: Backtesting VaR  \n  \n \n91"}, {"number": 33, "stem": "Weighted HS approaches \u2014 which statement is correct?", "options": {"A": "Correlation-weighted HS scales returns by corr_now/corr_hist", "B": "Filtered HS handles clustering; asymmetric impacts", "C": "Volatility-weighted HS adjusts returns upward when current vol < LT avg", "D": "Age-weighted HS linearly decays information value"}, "answer": "B", "official": "A junior risk analyst is asked to prepare a report comparing the various weighted \nhistorical simulation (HS) approaches. The analyst focuses on the ways the different \nHS approaches adjust the returns observed in the data set. Which of the following \nstatements is correct for the analyst to make?  \n A The correlation -weighted HS approach adjusts the return observations by \nmultiplying each return by the current correlation divided by the historical \ncorrelation.  \n B The filtered HS approach accommodates volatility clustering and allows positive and \nnegative returns to impact volatility differently.  \n C The volatility -weighted HS approach adjusts returns upward when the current \nvolatility is below the long -term average volatility.  \n D The age -weighted HS approach assumes that the value of the information \ncontained in a return observation declines in a linear manner starting from the date \nit is first observed.  \n Correct \nAnswer  B \n Explanation  B is correct. Filtered historical simulation accommodates conditionally changing \nvolatility, volatility clustering, and allows for the \u201cleverage effect\u201d, a phenomenon \nwhere positive and negative returns have differing impacts on volatility.  \n \nA is incorrect. The correlation -weighted historical simulation approach uses a \nvariance -covariance matrix to adjust the returns in the data set. This is more \ncomplex than the volatility -weighted approach, which simply multiplies each return \nby the current volatility estimate divided by the historical volatility estimate.  \n \nC is incorrect. Volatility -weighted HS increases (decreases) a historical return \nobservation if the current forecast of volatility is greater (less ) than the historical \nforecast of volatility corresponding with the historical return observation.  \n \nD is incorrect. Age -weighted HS allows the risk management practitioner to choose \na value of lambda that represents the exponential rate of decay in the weight given \nto an observation as it ages. This approach does not assume that the decay is \nlinear.  \n Section  Market Risk Measurement and Management  \n Learning \nObjective  Compare and contrast the age -weighted, the volatility -weighted, the correlation -\nweighted, and the filtered historical simulation approaches.  \n Reference  \u201cKevin Dowd, Measuring Market Risk, 2nd Edition (West Sussex, UK: John Wiley & \nSons, 2005).  Chapter 4. Non -parametric Approaches  \n  \n \n94"}];
+  var OFFICIAL = {"1": "A risk consultant is assessing a small bank\u2019s liquidity risk profile. While reviewing a \npresentation produced by the bank, the consultant comes across a list of early \nwarning indicators used to signal potentially heightened liquidity risk. Which of the \nfollowing trends should  the consultant consider as the strongest warning signal for \npotential liquidity risk at the bank?  \n A A decrease in the stock price of some of the bank\u2019s peers but not in the stock price \nof the bank itself  \n B An increase in available credit lines received from other financial institutions.  \n C Widening spreads on the bank\u2019s issued debt and credit default swap s \n D Significant asset growth funded by an increase in stable liabilities  \n Correct \nAnswer  C \n Explanation  C is correct. Wider spreads indicate a loss of market confidence in the bank and a \nhigher cost of funding.  \n \nA is incorrect. A stronger  early -warning  indicator (EWI) for the bank would be a \ndecrease in stock price of the bank relative to its peers.  \n \nB is incorrect. A decrease, not an increase, in available credit is problematic for \nliquidity.  \n \nD is incorrect. Rapid asset growth funded by volatile liabilities would be more \nproblematic.  \n Section  Liquidity and Treasury Risk  \n Learning \nObjective  Evaluate the characteristics of sound Early Warning Indicators (EWI) measures.  \n Reference  Shyam Venkat, Stephen Baird, Liquidity Risk Management (John Wiley & Sons, \n2016). Chapter 6 - Early Warning Indicators  \n  \n \n51", "2": "A risk manager is estimating the market risk of a portfolio using both the arithmetic \nreturns with normal distribution assumptions and the geometric returns with \nlognormal distribution assumptions. The manager gathers the following data on the \nportfolio:  \n \n\u2022 Annualized average of arithmetic returns: 16%  \n\u2022 Annualized standard deviation of arithmetic returns: 27%  \n\u2022 Annualized average of geometric returns: 13%  \n\u2022 Annualized standard deviation of geometric returns: 29%  \n\u2022 Current portfolio value: EUR 5,200,000  \n\u2022 Trading days in a year: 252  \n \nAssuming both daily arithmetic returns and daily geometric returns are serially \nindependent, which of the following statements is correct?  \n A The 1 -day normal 95% VaR is equal to 1.63% and the 1 -day lognormal 95% VaR is \nequal to 1.76%.  \n B The 1 -day normal 95% VaR is equal to 2.69% and the 1 -day lognormal 95% VaR is \nequal to 2.88%.  \n C The 1 -day normal 95% VaR is equal to 2.74% and the 1 -day lognormal 95% VaR is \nequal to 2.92%.  \n D The 1 -day normal 95% VaR is equal to 3.26% and the 1 -day lognormal 95% VaR is \nequal to 3.48%.  \n Correct \nAnswer  C \n Explanation  1-day normal 95% VaR = -[(0.16/252) -1.645*0.27/sqrt(252)] = 2.74%  \n1-day lognormal 95% VaR = 1 -exp[(0.13/252) -0.29*1.645/sqrt(252)] = 2.92%  \n Section  Market Risk Measurement and Management  \n Learning \nObjective  Estimate VaR using a parametric approach for both normal and lognormal return \ndistributions.  \n Reference  Kevin Dowd, Measuring Market Risk, 2nd Edition (West Sussex, England: John \nWiley & Sons, 2005). Chapter 3 - Estimating Market Risk Measures: An Introduction \nand Overview  \n  \n \n52", "3": "A UK -based retail brokerage firm has recently experienced rapid growth through a \nseries of acquisitions and plans to improve its operational resilience in order to \ncomply with new requirements issued by national regulators. The CRO asks an \noperational risk manager to assess best practices in this area and to suggest \npotential actions that the firm should take to meet this objective. Which of the \nfollowing actions would be most appro priate for the manager to recommend in order \nto comply with the regulatory guidelines concerning operational resilience for \nimportant business services?  \n A Increase the existing performance incentives for the firm\u2019s brokers and sales \nrepresentatives to further enhance their productivity.  \n B Reduce costs by consolidating the human resources and payroll functions of the \nacquired firms into a single firm -wide process.  \n C Reserve additional economic capital for operational risk to provide an incremental \ncapital cushion against potentially extreme operational losses.  \n D Increase the bandwidth capacity for the firm\u2019s equity trading platform and procure \nremote backup capabilities so the platform can continue to function during an \noutage.  \n Correct \nAnswer  D \n Explanation  D is correct. Operational resilience relates to the ability of firms and the financial \nsector as a whole to prevent, adapt, respond to, recover from, and learn from \noperational disruptions. Importantly, regulators view operational resilience from the \nperspective of \u201cimp ortant business services\u201d which would cause intolerable levels of \nharm to consumers or market integrity if they are disrupted. The firm\u2019s trading \nplatform is an example of an important business service and as such these actions \nshould improve its resilienc e and help to comply with regulatory expectations.  \n \nA is incorrect. Increasing internal performance incentives does not necessarily \nincrease the ability of the firm\u2019s ability to deliver its processes reliably.  \n \nB is incorrect. While consolidating costs from multiple systems might be efficient, \nhuman resources and payroll are not customer facing systems and improvements to \nthem would not benefit customers or market integrity.  \n \nC is incorrect. Reserving additional economic capital for operational risk, while \npotentially beneficial for risk management purposes, does not directly improve the \nability of any of the firm\u2019s important business services to become more resilient to \npotential disruptions.  \n Section  Operational risk and resilience  \n Learning \nObjective  Describe operational resilience, identify the elements of an operational resilience \nframework, and summarize regulatory expectations for operational resilience.  \n Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New \nYork, NY: Pearson, 2022).  \nChapter 1 \u2013 Introduction to Operational Risk and Resilience  \n  \n \n53", "4": "The board of directors of a midsize bank has recommended that the bank improve \nits processes for managing operational risk. The CEO asks an enterprise risk \nmanager to review the bank\u2019s tools and processes for managing operational risk \nand to suggest improv ements that are consistent with Basel II and Basel III \nguidelines for operational risk governance. The bank also plans to adopt the new \nBasel III standardized approach (SA) to determine its regulatory capital for \noperational risk. Which of the following ac tions should the manager recommend that \nthe bank take?  \n A Use third -party outsourcing agreements to replace most internal controls performed \nby senior managers and business line managers.  \n B Develop an internal approach to model the distribution of operational risk losses and \nuse it to determine the bank\u2019s regulatory capital.  \n C Require an independent review of the bank\u2019s operational risk management \nframework.  \n D Designate the risk management function as the primary owner of risk exposures \nwithin each business line.  \n Correct \nAnswer  C \n Explanation  C is correct. The board of directors of a bank should ensure that the bank\u2019s \nframework is subject to independent review by audit or other appropriately trained \nparties.  \n \nA is incorrect. Banks should view risk transfer tools, such as outsourcing and \ninsurance, as complementary to a process of thorough internal operational risk \ncontrols. Outsourcing should not be viewed as a replacement for internal controls or \nto relieve ma nagement of the responsibility to manage operational risk. In addition, \noutsourcing can actually introduce operational risk to the bank.  \n \nB is incorrect. The standardized approach does not require the use of an internal \nmodel, and in fact, the new Basel recommendation of the standardized approach for \nall banks phased out the earlier Advanced Measurement Approaches, in which \nsome large banks developed internal models to determine their regulatory capital.  \n \nD is incorrect. Risk owners are those responsible for the consequences of the risks \nthey generate or supervise and, as such, their assessment and mitigation. This \nrefers to the business lines, which should serve as the primary owners of the risk \ntaken with in their business lines, and not the risk management function. Instead, the \nrisk management function should develop and maintain policies to manage \noperational risk, review the business lines\u2019 risk management activity and have the \npower to challenge the re levance and consistency of the business unit\u2019s \nimplementation of risk management controls. These responsibilities do not make the \nrisk management function the primary owner of the risk, however.  \n Section  Operational Risk and Resilience  \n Learning \nObjective  Explain the Basel regulatory expectations for the governance of an operational risk \nmanagement framework.  \n \n54 \n  Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New \nYork, NY: Pearson, 2022). Chapter 1 \u2013 Introduction", "5": "A risk consultant has been hired by a bank to review and evaluate the bank\u2019s \ncurrent liquidity transfer pricing (LTP) policy and recommend changes to it. The \nconsultant reviews the governance of the LTP process and prepares a report based \non industry best practic es. Which of the following would be a correct \nrecommendation for the consultant to make?  \n A The real costs of the bank\u2019s liquidity cushion are best reduced through long -term \nfunding.  \n B LTP of contingent bank obligations, such as collateral calls and committed lines of \ncredit, can only be conducted after the first drawdown.  \n C A pooled average cost of funds approach is the most accurate LTP formula.  \n D A liquidity transfer price should reflect the costs, benefits, and risks of the bank as a \nwhole.  \n Correct \nAnswer  A \n Explanation  A is correct. The bank\u2019s liquidity cushion real costs are best reduced through long -\nterm funding.  \n \nB is incorrect. Contingent bank obligations such as collateral calls and committed \nlines of credit are assigned a liquidity transfer price when established.  \n \nC is incorrect. A matched -maturity marginal cost of funds approach is the most \naccurate transfer pricing formula.  \n \nD is incorrect. Liquidity transfer pricing should reflect the costs, benefits and risks of \nrespective businesses.  \n Section  Liquidity and Treasury Risk  \n Learning \nObjective  Discuss the process of liquidity transfer pricing (LTP) and identify be st practices for \nthe governance and implementation of an LTP process.  \n Reference  Joel Grant, 2011, \u201cLiquidity Transfer Pricing: A Guide to Better Practice,\u201d Occasional \nPaper, Financial Stability Board, Bank for International Settlements  \n  \n \n55", "10": "A bank owned five retail branch buildings that were destroyed in a hurricane. \nSeveral months later, the bank received a settlement payment from its insurance \ncompany that covered a portion of the value of the buildings. A risk manager is \npreparing an opera tional risk incident report of this loss for the national regulator \nand wants to ensure that all the appropriate costs are included in the report and that \nthe reporting process meets best industry practices. Which of the following \nstatements correctly desc ribes how the losses from this event should be reported?  \n A The report should include the gross loss incurred as a result of the event, but not \nthe settlement payment received from the insurance company.  \n B The reported loss should include an estimate of the opportunity costs of banking \nbusiness lost at the affected branches.  \n C The reported loss should include the legal costs paid to obtain construction permits \nto rebuild the destroyed branch buildings.  \n D The losses should be reported as a market risk event rather than an operational risk \nevent because they resulted in a reduction of the value of the bank\u2019s real estate \nportfolio.  \n Correct \nAnswer  C \n Explanation  C is correct. Regulators generally only require the recording of losses directly \nidentifiable as negative financial effects of operational incidents. Known legal costs \nincurred as a result of the loss are an example of direct financial losses and should \nbe included as part of the report.  \n \nA is incorrect. The payment from the insurance company is considered a recovery \nand should be included in the report.  \n \nB is incorrect. Only direct costs are required to be reported to the regulator. The \nforegone revenues due to the destroyed buildings cannot be directly quantified as a \ncost incurred by the bank and therefore are not required to be included in the report. \nGenerally, estimates of foregone revenues due to operational loss events do not \nqualify to be included in loss reports because they are not direct costs or estimates \nsuch as a loss provision for expected costs in the future.  \n \nD is incorrect. Damage due to natural disasters is an operational risk, classified \nunder the Damage to Physical Assets category, and should not be classified as \nmarket risk. Also, even in cases where operational risk is more directly related to \nmarket risk  (such as an unintentional error in booking a position that results in a \nmarket risk loss), the \u201cboundary event\u201d between operational risk and market risk \nshould be classified as an operational risk.  \n Section  Operational Risk and Resilience  \n Learning \nObjective  Explain best practices for the collection of operational loss data and reporting of \noperational loss incidents, including regulatory expectations.  \n \n61 \n  Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New \nYork, NY: Pearson, 2022). Chapter 4 \u2013 Risk Measurement and Assessment", "11": "A bank treasurer is seeking to identify the most appropriate investment maturity \nstrategy to apply considering the status of its balance sheet and the economic \nconditions it is currently facing. The treasurer gathers the following information:  \n \n\u2022 The bank faces a high interest rate environment with a flat yield curve.  \n\u2022 The bank\u2019s asset mix includes a high proportion of US Treasury bonds \npurchased years ago when interest rates were significantly lower.  \n\u2022 The bank has a high proportion of revenues from loans and anticipates a \nrecord high level of profitability this year.  \n \nWhich of the following strategies would be the most appropriate for the bank to take \nin order to maintain its current level of total income?  \n A Barbell strategy  \n B Carry trade  \n C Riding the yield curve  \n D Tax swap  \n Correct \nAnswer  D \n Explanation  D is correct. The bank can sell its US Treasury bonds to trigger losses and reinvest \nin higher yielding US Treasury bonds. Likewise, the record profitability will offset the \nbond sale losses and through both thereby maintain its current level of total income.  \n \nA is incorrect. A barbell strategy is utilized when a bank has two concerns: short -\nterm liquidity and income.  \n \nB is incorrect. Carry trade is not effective when the yield curve is flat because it \ninvolves borrowing funds at the short end of the yield curve and investing funds at \nthe long end of the curve to capture the higher interest rate.  \n \nC is incorrect. Riding the Yield Curve will increase income to the bank as securities \npreviously purchased are later sold as the time to maturity declines in combination \nwith moving down an upward sloping yield curve. Since the yield curve is flat this \nstrategy is not appropriate.  \n Section  Liquidity and Treasury Risk  \n Learning \nObjective  Apply investment maturity strategies and maturity management tools based on the \nyield curve and duration.  \n Reference  Peter Rose, Sylvia Hudgins, Bank Management & Financial Services, 9th Edition \n(New York, NY: McGraw -Hill, 2013).  Chapter 10. The Investment Function in \nFinancial -Services Management  \n  \n \n62", "13": "A regulatory analyst at a large multinational bank is examining regulatory \nrequirements the bank must comply with under the Basel Committee\u2019s FRTB \nguidelines. The analyst explores how the FRTB guidelines evolved from the Basel I \nand Basel II.5 frameworks as well as the instructions for applying the guidelines. \nWhich of the following is correct regarding th e FRTB?  \n A While Basel I and Basel II.5 allowed market risk to be calculated at the trading desk \nlevel, FRTB requires that market risk be calculated on a firm -wide basis.  \n B While Basel I and Basel II.5 emphasized the use of a standardized approach to \ncalculating market risk, FRTB encourages each bank to develop and rely on an \ninternal models approach.  \n C FRTB standardizes the liquidity horizon used for all risk factors in the market risk \ncapital calculation as 10 days, rather than the different horizons used in Basel I and \nBasel II.5.  \n D FRTB requires that the stressed ES measure be used in determining market risk \ncapital, rather than the VaR and stressed VaR measures that were used in Basel I \nand Basel II.5, respectively.  \n Correct \nAnswer  D \n Explanation  D is correct. The Basel committee has moved from the VaR and stressed VaR \nmeasures used in Basel I and Basel II.5 to the stressed ES measure used in FRTB.  \n \nA is incorrect. The reasoning is reversed. FRTB allows market risk to be calculated \nat the trading desk level.  \n \nB is incorrect. The FRTB is a culmination of Basel committee efforts to place less \nreliance on internal models approach. Under FRTB, all banks must calculate market \nrisk capital using a standardized approach, even if they have been approved to use \nan inter nal models approach.  \n \nC is incorrect. The FRTB introduces 5 different liquidity horizons that are better \nmatched to the liquidity horizons of different risk factors than the earlier 10 -day \nhorizons used in Basel I and Basel II.5.  \n Section  Market Risk Measurement and Management  \n Learning \nObjective  Describe the changes to the Basel framework for calculating market risk capital \nunder the Fundamental Review of the Trading Book (FRTB) and the motivations for \nthese changes.  \n Reference  John C. Hull, Risk Management and Financial Institutions, 6th Edition (Hoboken, \nNJ: John Wiley & Sons, 2023). Chapter 18. Fundamental Review of the Trading \nBook  \n  \n \n66", "14": "The CRO of a hedge fund asks the risk team to develop a term -structure model for \nfitting interest rates that is appropriate to use in the fund\u2019s options pricing practice. \nThe risk team is evaluating a Ho -Lee model with time -dependent drift, and a Cox -\nInger soll-Ross model with time -dependent volatility. Which of the following is a \ncorrect description of the specified model?  \n A In the Ho -Lee model, the drift of the interest rate process is presumed to be \nconstant.  \n B In the Ho -Lee model, when the short -term rate is above its long -run equilibrium \nvalue, the drift is presumed to be negative.  \n C In the Cox-Ingersoll -Ross model, the basis -point volatility of the short -term rate is \npresumed to be proportional to the square root of the rate.  \n D In the Cox -Ingersoll -Ross model, the volatility of the short -term rate is presumed to \ndecline exponentially to a constant long -run level.  \n Correct \nAnswer  C \n Explanation  C is correct. In the CIR model, the basis -point volatility of the short rate is not \nindependent of the short rate as other simpler models assume. The annualized \nbasis - point volatility equals \ud835\udf0e*sqrt(r). Short -term rate in the CIR model cannot be \nnegative because of the combined property that (i) basis -point volatility equals zero \nwhen short -term rate is zero, and (ii) the drift is positive when the short -term rate is \nzero.  \n \nA is incorrect. In the Ho -Lee model, the drift of the interest rate process is presumed \nto be time -varying.  \n \nB is incorrect. No long -run equilibrium value is defined in the Ho -Lee model.  \n \nD is incorrect. The volatility of the short -term rate is assumed to be proportional to \nthe square root of the short -rate in the CIR model.  \n Section  Market Risk Measurement and Management  \n Learning \nObjective  Describe methods for addressing the possibility of negative short -term rates in term \nstructure models.  \n \nConstruct a short -term rate tree under the Ho -Lee Model with time -dependent drift.  \n \nDescribe the short -term rate process under the Cox -Ingersoll -Ross (CIR) and \nlognormal models.  \n Reference  Bruce Tuckman and Angel Serrat, Fixed Income Securities, 3rd Edition (Hoboken, \nNJ: John Wiley & Sons, 2011). Chapter 9: The Art of Term Structure Models: Drift  \n \nBruce Tuckman and Angel Serrat, Fixed Income Securities, 3rd Edition (Hoboken, \nNJ: John Wiley & Sons, 2011). Chapter 10: The Art of Term Structure Models: \nVolatility and Distribution  \n  \n \n67", "15": "An operational risk manager is presenting to a group of representatives from \nfinancial institutions on the advantages and disadvantages of different approaches \nfirms use to manage operational risk. The manager provides an example of a \nfinancial institution that uses the Swiss cheese model as a control structure to \nmanage the risk of operational losses due to incorrect transaction processing. \nWhich of the following correctly describes an expected impact of the firm\u2019s use of \nthe Swiss cheese model?  \n A Controls are structured in a way that a failure of a single key control would directly \nresult in an operational loss.  \n B Controls are structured in a way that every layer of controls would have to fail in \norder for an operational loss to occur.  \n C When using this model, the probability of each subsequent control failure is \ndependent on whether a previous control for the same process failed.  \n D By using this model, the probability of an extreme operational loss decreases \nsignificantly but the probability of small operational losses increases.  \n Correct \nAnswer  B \n Explanation  B is correct. The Swiss cheese model describes the layering of multiple controls, in \nwhich control weaknesses in each layer appear like holes in a slice of Swiss cheese \nand act like their position constantly changes. In this model, all the control layers \nwould have to fail simultaneously (i.e. the holes in all layers would need to be \naligned) in order for an operational loss to result.  \n \nA is incorrect. The multiple control layers in a Swiss cheese framework imply that a \nfailure of one control does not automatically result in a loss, since other control \nlayers would need to fail too.  \n \nC is incorrect. Controls should be structured so that the probability of failure of \ndifferent controls should be independent. While a decreasing probability of \nsubsequent control failures would be beneficial, in practice achieving this might not \nbe realist ic. \n \nD is incorrect. The controls are assumed to be independent, and given this structure \nin which multiple controls must fail for an operational loss to occur, the probability of \nboth smaller and larger losses is likely to decrease after the model is implement ed. \n Section  Operational Risk and Resilience  \n Learning \nObjective  Describe the use of factor -based models that quantitatively assess operational risk, \nand explain the application of the Swiss cheese model and the bowtie tool.  \n Reference  Global Association of Risk Professionals, Operational Risk and Resilience (New \nYork, NY: Pearson, 2022).  Chapter 4 \u2013 Risk Measurement and Assessment  \n  \n \n68", "18": "A risk manager is evaluating the risks of a portfolio of stocks. Currently, the portfolio \nis valued at CAD 248 million and contains CAD 15 million in stock T. The \nannualized standard deviations of returns of the overall portfolio and of stock T are \n16% and 13%, respectively. The correlation of returns between the portfolio and \nstock T is 0.45. Assuming the risk analyst uses a 1 -year 95% VaR and the returns \nare normally distributed, what is the component VaR of stock T?  \n A CAD 0.096 million  \n B CAD 1.444 million  \n C CAD 2.041 million  \n D CAD 3.948 million  \n Correct \nAnswer  B \n Explanation  B is correct.  \n \nThe component VaR for stock T (CVaR T) can be presented as:  \nCVaR T = VaR T*\uf072T,p, \nwhere  \nVaR T = VaR of stock T  \n\uf072T,p = correlation coefficient between stock T and the portfolio.  \n \nLet;  \nwT represent the value of stock T,  \n\u03c3T  represent the standard deviation of stock T returns, and  \n\u03b1(95%) represent the 95% confidence factor for the VaR estimate, which is 1.645.  \nHence,  \nVaR T = w T*\u03c3T*\u03b1(95%) = CAD 15 million x 0.13 x 1.645 = CAD 3.208 million.  \nTherefore,  \nCVaR T = \uf072T,p*VaRT = 0.45 x 3.208 = CAD 1.444 million.  \n \nA is incorrect. 0.096 is the marginal VaR of stock T, calculated as follows: \n(0.45*0.13/0.16)*1.645*0.16. Marginal VaR measure is unitless.  \n \nC is incorrect. CAD 2.041 million is the component VaR of stock T if the manager \nincorrectly uses the 99% VaR, i.e., 15*0.13*2.326*0.45.  \n \nD is incorrect. CAD 3.948 million is the incremental VaR of stock T (assuming that \nthe volatility of the portfolio without stock T remains 16% and the correlation of \nreturns between stock T and the portfolio without stock T is 0.45). It is simply the \nweigh t of stock T in the portfolio multiplied by the portfolio VaR, i.e. \n(15/248)*(248*0.16*1.645).  \n Section  Risk Management and Investment Management  \n \n72 \n  Learning \nObjective  Define, calculate, and compare  the following portfolio VaR measures: diversified \nand undiversified portfolio VaR, individual VaR, incremental VaR, marginal VaR, \nand component VaR.  \n Reference  Philippe Jorion, Value -at-Risk: The New Benchmark for Managing Financial Risk, \n3rd Edition (New York, NY: McGraw -Hill, 2007). Chapter 7 - Portfolio Risk: \nAnalytical Methods  \n  \n \n73", "21": "A bank is planning to securitize car loans using an SPV. The bank would sell the \nloans to an SPV through a \u201ctrue sale\u201d and the SPV would issue securities under a \n\u201crevolving securitization structure.\u201d As part of its planning, the bank is reviewing \ncharacteristics of securitization transactions in general as well as specific features \nthat are commonly incorporated into revolving structures. Which of the following \nstatements is correct?  \n A The credit quality of the securitized car loan assets would be enhanced if the \nprincipal value of securities issued is higher than the principal value of the assets.  \n B The SPV can provide the bank with a funding advantage if the credit quality of the \nsecuritized car loan assets is higher than the credit quality of the bank\u2019s balance \nsheet.  \n C Under a revolving structure, prepayment assumptions are not incorporated, which \ntypically results in principal amounts paid to investors on a coupon -by-coupon basis \nthroughout the life of the security.  \n D Under a revolving structure, the bank transfers the car loan assets to the SPV and \nthe SPV can issue multiple securitizations, which are priced and traded based on \nweighted -average life of the structure as well as on investor demand.  \n Correct \nAnswer  B \n Explanation  B is correct. One of the benefits of securitization for financial institutions is to obtain \ncheaper funding: the weighted average cost of the securitization may be lower than \nthe cost of the bank\u2019s current debt. This is often the case if the credit quality of the \nsecuritized assets is higher than the credit quality of the bank\u2019s balance sheet as a \nwhole.  \n \nA is incorrect. The statement incorrectly describes overcollateralization, which is an \nenhancement made to the assets that raises their credit quality. Specifically, the \ncredit quality of the securitized car loan assets would be raised during the credit \nrating process if the principal value of notes issued is lower (not higher) than the \nprincipal value of the assets.   \n \nC is incorrect. The statement describes an amortizing (pass -through) SPV structure \nand not a revolving SPV structure, which can provide principal payments in equal \ninstallments or as lump sum payments at maturity. However, it incorrectly states that \npre-payment assumptions are not incorporated.  \n \nD is incorrect. The first part of the statement describes the master trust SPV \nstructure, not the revolving structure, and the reference to WAL describes the \namortization structure.  \n Section  Credit Risk Measurement and Management  \n Learning \nObjective  Define securitization, describe the securitization process, and explain the role of \nparticipants in the process.  \n \nAnalyze the differences in the mechanics of issuing securitized products using a \ntrust versus a special purpose vehicle (SPV) and Distinguish between the three \nmain SPV structures: amortizing, revolving, and master trust.  \n \n76 \n  \nExplain the reasons for and the benefits of undertaking securitization.  \n Reference  Moorad Choudhry, Structured Credit Products: Credit Derivatives & Synthetic \nSecuritization, 2nd Edition (New York, NY: John Wiley & Sons, 2010). Chapter 12. \nAn Introduction to Securitization.  \n  \n \n77", "23": "The risk committee of an equity mutual fund is reviewing a portfolio construction \ntechnique proposed by a new portfolio manager who has recently been allocated \ncapital to manage. The fund typically grants its portfolio managers flexibility in \nselecting and implementing appropriate portfolio construction procedures but \nrequires that any methodology adopted fulfill key risk control objectives set by the \nfirm. Which of the following is correct regarding  a portfolio construction technique \nand its approach to risk control?  \n A The quadratic programming technique takes into account additional risk parameters \ncompared to other major portfolio construction techniques but also requires more \ninputs, which leads to more noise.  \n B The screening technique ranks stocks by risk -adjusted alpha but it does not apply \nany additional risk control measures such as weighting the selected stocks by their \nrelative capitalization.  \n C The stratification technique splits the list of stocks into categories and maintains risk \ncontrol by overweighting the categories with lower risks and underweighting the \ncategories with higher risks.  \n D The linear programming technique focuses on the pair -wise correlations of stocks \nrather than characterizing each stock along multiple dimensions of risk such as size, \nindustry, volatility, or beta.  \n Correct \nAnswer  A \n Explanation  A is correct. Quadratic programming requires many more inputs than other portfolio \nconstruction techniques because it entails estimating not only alpha but also \nvolatilities and pair -wise correlations between all assets in a portfolio as well as \ntransactio n costs. Quadratic programming is a powerful process but given the large \nnumber of inputs and the less than perfect nature of most data, it introduces the \npotential for noise and poor calibration.  \n \nB is incorrect. Screening ranks stocks by alpha (not risk -adjusted alpha). It strives \nfor risk control by choosing a sufficient number of stocks that meet the screening \nparameters and by weighting them (equal -weighting or capitalization -weighting) to \navoid  concentrations in any particular stock. However, screening does not \nnecessarily select stocks evenly across sectors and can ignore entire sectors or \nclasses of stocks if they do not pass the screen. Therefore, risk control in a \nscreening process is fragme ntary at best.  \n \nC is incorrect. It is true that stratification separates stocks into categories (for \nexample, economic sectors). It implements risk control by ensuring that the \nweighting in each sector matches the benchmark weighting. However, it does not \nallow for overwe ighting one specific category over another.  \n \nD is incorrect.  The linear programming approach characterizes stocks along \ndimensions of risk, e.g., industry, size, volatility, and beta. The linear program does \nnot require that these dimensions distinctly and exclusively partition the stocks. We \ncan ch aracterize stocks along all of these dimensions. The objective of the linear \nprogram is to maximize the portfolio\u2019s alpha less transaction costs, while remaining \nclose to the benchmark portfolio in the risk control dimensions.  \n Section  Risk Management and Investment Management  \n \n80 \n  Learning \nObjective  Evaluate the strengths and weaknesses of the following portfolio construction \ntechniques: screens, stratification, linear programming, and quadratic programming.  \n Reference  Richard Grinold and Ronald Kahn, Active Portfolio Management: A Quantitative \nApproach for Producing Superior Returns and Controlling Risk, 2nd Edition (New \nYork: McGraw -Hill, 2000). Chapter 14 - Portfolio Construction.  \n  \n \n81", "31": "An analyst at bank LKS has been asked to validate the bank\u2019s VaR model through \nbacktesting. The analyst uses two sets of returns data to generate results of \npredicted and actual losses that can be compared in the validation process. Which \nof the following correctly describes the two most appropriate sets of returns data to \nuse in backtesting?  \n A The cleaned returns, which are the actual returns minus any profit and loss from \nintraday trades, and the actual returns, which correspond to the total returns on the \nbank\u2019s trading portfolio  \n B The actual returns, which correspond to the total return on the bank\u2019s trading \nportfolio, and the hypothetical returns, which represent the returns obtained from \nfreezing the starting positions in the bank\u2019s trading portfolio  \n C The hypothetical returns, which represent the returns obtained from freezing the \nstarting positions in the bank\u2019s trading portfolio, and the cleaned returns, which are \nthe actual returns minus any profit and loss from intraday trades  \n D The trading returns, which are the actual returns minus any fees and commissions, \nand the hypothetical returns, which represent the actual returns obtained from \nfreezing the starting positions in the bank\u2019s trading portfolio  \n Correct \nAnswer  B \n Explanation  B is correct. Ideally, the analyst will use both the actual and hypothetical returns for \nbacktesting since both yield informative comparisons. If the model passes \nbacktesting with hypothetical but not actual returns, the problem in the model lies \nwith intr aday trading. If the model does not pass backtesting with hypothetical \nreturns, the modelling methodology should be re -examined.  \n \nA is incorrect. The descriptions of the cleaned returns are not correct, and these are \nnot the correct two sets of returns that the analyst should use. Cleaned returns will \nalso subtract any fees, commissions, net interest margin from actual returns. The \ncorrect definition of cleaned returns can sometimes be used as an approximation of \nhypothetical returns, but not the incorrectly defined returns stated h ere. \n \nC is incorrect. These are not the correct two sets of returns that the analyst should \nuse, and the description of cleaned returns is incorrect.  \n \nD is incorrect. There is not a return set that is called trading returns.  \n Section  Market Risk Measurement and Management  \n Learning \nObjective  Describe backtesting and exceptions and explain the importance of backtesting VaR \nmodels.  \n Reference  Phillipe Jorion, Value at Risk: The New Benchmark for Managing Financial Risk, \nThird Edition. Excerpt of Chapter 6: Backtesting VaR  \n  \n \n91", "33": "A junior risk analyst is asked to prepare a report comparing the various weighted \nhistorical simulation (HS) approaches. The analyst focuses on the ways the different \nHS approaches adjust the returns observed in the data set. Which of the following \nstatements is correct for the analyst to make?  \n A The correlation -weighted HS approach adjusts the return observations by \nmultiplying each return by the current correlation divided by the historical \ncorrelation.  \n B The filtered HS approach accommodates volatility clustering and allows positive and \nnegative returns to impact volatility differently.  \n C The volatility -weighted HS approach adjusts returns upward when the current \nvolatility is below the long -term average volatility.  \n D The age -weighted HS approach assumes that the value of the information \ncontained in a return observation declines in a linear manner starting from the date \nit is first observed.  \n Correct \nAnswer  B \n Explanation  B is correct. Filtered historical simulation accommodates conditionally changing \nvolatility, volatility clustering, and allows for the \u201cleverage effect\u201d, a phenomenon \nwhere positive and negative returns have differing impacts on volatility.  \n \nA is incorrect. The correlation -weighted historical simulation approach uses a \nvariance -covariance matrix to adjust the returns in the data set. This is more \ncomplex than the volatility -weighted approach, which simply multiplies each return \nby the current volatility estimate divided by the historical volatility estimate.  \n \nC is incorrect. Volatility -weighted HS increases (decreases) a historical return \nobservation if the current forecast of volatility is greater (less ) than the historical \nforecast of volatility corresponding with the historical return observation.  \n \nD is incorrect. Age -weighted HS allows the risk management practitioner to choose \na value of lambda that represents the exponential rate of decay in the weight given \nto an observation as it ages. This approach does not assume that the decay is \nlinear.  \n Section  Market Risk Measurement and Management  \n Learning \nObjective  Compare and contrast the age -weighted, the volatility -weighted, the correlation -\nweighted, and the filtered historical simulation approaches.  \n Reference  \u201cKevin Dowd, Measuring Market Risk, 2nd Edition (West Sussex, UK: John Wiley & \nSons, 2005).  Chapter 4. Non -parametric Approaches  \n  \n \n94"};
+  var ANSWERS = {"1": "C", "2": "C", "3": "D", "4": "C", "5": "A", "10": "C", "11": "D", "13": "D", "14": "C", "15": "B", "18": "B", "21": "B", "23": "A", "31": "B", "33": "B"};
+
+  // Load user-imported full questions from localStorage
+  var userData = JSON.parse(localStorage.getItem('frm_full_import')||'[]');
+
+  // Merge: prefer userData entries by number, fall back otherwise
+  function mergedPool(){
+    var map = {}; FALLBACK.forEach(q=>map[q.number]=q);
+    userData.forEach(q=>map[q.number]=q);
+    return Object.values(map).sort((a,b)=>a.number-b.number);
+  }
+  var DATA = mergedPool();
+
+  // UI state
+  var state = JSON.parse(localStorage.getItem('frm_full_state')||'{}');
+  var theme = state.theme || 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('darkToggle').checked = (theme==='dark');
+
+  var app = document.getElementById('app');
+  var scoreEl = document.getElementById('score');
+  var breakdownEl = document.getElementById('breakdown');
+  var onlyWrongEl = document.getElementById('onlyWrong');
+  var darkToggle = document.getElementById('darkToggle');
+  var timerBtn = document.getElementById('timerBtn');
+  var timerEl = document.getElementById('timer');
+  var newSetBtn = document.getElementById('newSet');
+  var checkBtn = document.getElementById('check');
+  var resetBtn = document.getElementById('reset');
+
+  // Timer
+  var t0=null, tick=null, elapsed = state.elapsed || 0;
+  function fmt(s){ var m=Math.floor(s/60), ss=(s%60); return (m<10?'0':'')+m+':' + (ss<10?'0':'')+ss; }
+  function save(){ localStorage.setItem('frm_full_state', JSON.stringify(state)); }
+  function startTimer(){ if(tick) return; t0 = Date.now() - elapsed*1000; tick = setInterval(function(){ elapsed=Math.floor((Date.now()-t0)/1000); timerEl.textContent=fmt(elapsed); state.elapsed=elapsed; save(); }, 500); timerBtn.textContent='Pause'; }
+  function pauseTimer(){ if(!tick) return; clearInterval(tick); tick=null; timerBtn.textContent='Resume'; state.elapsed=elapsed; save(); }
+  function resetTimer(){ pauseTimer(); elapsed=0; timerEl.textContent='00:00'; timerBtn.textContent='Start'; state.elapsed=0; save(); }
+  timerEl.textContent = fmt(elapsed);
+  timerBtn.addEventListener('click', function(){ if(!tick && elapsed===0){ startTimer(); } else if(tick){ pauseTimer(); } else { startTimer(); } });
+
+  // Theme
+  darkToggle.addEventListener('change', function(e){ var dark=e.target.checked; document.documentElement.setAttribute('data-theme', dark?'dark':'light'); state.theme = dark?'dark':'light'; save(); });
+
+  function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  // Render
+  var answers = state.answers || {};
+  function render(questions){
+    document.getElementById('fallback').className='hidden';
+    app.className='';
+    app.innerHTML='';
+    questions.forEach(function(q){
+      var card=document.createElement('div'); card.className='card'; card.setAttribute('data-qnum', q.number);
+      var inner=document.createElement('div'); inner.className='content';
+      var opts=''; ['A','B','C','D'].forEach(function(L){
+        var txt=(q.options[L]||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        var checked = (answers[q.number]===L) ? ' checked' : '';
+        opts += '<label class="opt"><input type="radio" name="q'+q.number+'" value="'+L+'"'+checked+'> '+L+'. '+txt+'</label>';
+      });
+      var off=(q.official||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      inner.innerHTML = '<div><strong>Q'+q.number+'.</strong> <span class="stem">'+(q.stem||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</span></div>' +
+                        '<div class="opts">'+opts+'</div>' +
+                        '<details><summary>Official solution</summary><div class="official">'+off+'</div><div class="score">Correct answer: <span class="ok">'+(q.answer||'?')+'</span></div></details>';
+      card.appendChild(inner); app.appendChild(card);
+    });
+    app.querySelectorAll('input[type=radio]').forEach(function(inp){
+      inp.addEventListener('change', function(){
+        var nm = inp.getAttribute('name'); var num = parseInt(nm.replace('q',''),10);
+        answers[num] = inp.value; state.answers = answers; save();
+      });
+    });
+  }
+
+  function newSet(){ var set = shuffle(DATA).slice(0,15); render(set); resetTimer(); scoreEl.textContent='—'; breakdownEl.textContent='—'; }
+  function checkScore(){
+    var cards=app.querySelectorAll('.card'); var total=0, correct=0;
+    cards.forEach(function(card){
+      var num=parseInt(card.getAttribute('data-qnum'),10); total+=1;
+      var q = DATA.find(x=>x.number===num);
+      var sel=card.querySelector('input[name="q'+num+'"]:checked'); if(sel && q){ if(sel.value===q.answer) correct+=1; }
+    });
+    scoreEl.textContent = 'Score: '+correct+'/'+total;
+    var sec = state.elapsed||0; var pct = Math.round((correct/total)*100); var tPerQ = total? (sec/total).toFixed(1):'0.0';
+    breakdownEl.textContent = pct+'% • '+fmt(sec)+' total • '+tPerQ+'s/Q';
+
+    var onlyWrong = document.getElementById('onlyWrong').checked;
+    cards.forEach(function(card){
+      var num=parseInt(card.getAttribute('data-qnum'),10);
+      var q = DATA.find(x=>x.number===num); var val=answers[num]; var ok=(q && val===q.answer);
+      card.style.display = (onlyWrong && ok) ? 'none' : '';
+    });
+  }
+  function resetProgress(){
+    if(!confirm('Reset saved answers, timer, and imported questions?')) return;
+    state = { theme: state.theme }; answers = {}; localStorage.removeItem('frm_full_state');
+    localStorage.removeItem('frm_full_import'); DATA = mergedPool(); // back to fallback
+    document.getElementById('timer').textContent='00:00'; state.elapsed=0;
+    if(tick){ clearInterval(tick); tick=null; timerBtn.textContent='Start'; }
+    scoreEl.textContent='—'; breakdownEl.textContent='—'; newSet();
+  }
+
+  document.getElementById('check').addEventListener('click', checkScore);
+  document.getElementById('newSet').addEventListener('click', newSet);
+  document.getElementById('reset').addEventListener('click', resetProgress);
+  document.getElementById('onlyWrong').addEventListener('change', checkScore);
+
+  // Import modal logic
+  var modal = document.getElementById('modal');
+  var importBtn = document.getElementById('importBtn');
+  var closeBtn = document.getElementById('close');
+  var parseBtn = document.getElementById('parse');
+  var paste = document.getElementById('paste');
+  var preview = document.getElementById('preview');
+
+  importBtn.addEventListener('click', function(){ modal.style.display='flex'; });
+  closeBtn.addEventListener('click', function(){ modal.style.display='none'; preview.textContent=''; paste.value=''; });
+
+  function parseBlocks(txt){
+    // Split by question number lines like "12." at start of line
+    var reNum = /(^|
+)\s*(\d{1,3})\.\s/;
+    var parts = []; var idx = 0; var m;
+    var matches = []; var r = new RegExp(reNum, 'g'); var mm;
+    while((mm = r.exec(txt))){ matches.push({i:mm.index + (mm[1]?mm[1].length:0), n: parseInt(mm[2],10)}); }
+    for(var k=0;k<matches.length;k++){
+      var start = matches[k].i;
+      var end = (k+1<matches.length)? matches[k+1].i : txt.length;
+      parts.push(txt.slice(start, end));
+    }
+    var out=[];
+    parts.forEach(function(block){
+      var head = block.match(/^\s*(\d{1,3})\.\s*/);
+      if(!head) return;
+      var num = parseInt(head[1],10);
+      var body = block.slice(head[0].length);
+      function grab(label, nextLabel){
+        var re = new RegExp("\n\s*"+label+"\.\s*");
+        var m1 = body.search(re);
+        if(m1<0) return [null,null];
+        var start = m1 + body.match(re).0; // placeholder; we'll replace below
+      }
+    });
+    return out;
+  }
+
+  parseBtn.addEventListener('click', function(){
+    var txt = paste.value || "";
+    // Simple parse: for each block, find A., B., C., D.
+    var reSplit = /(^|
+)\s*(\d{1,3})\.\s[\s\S]*?(?=(?:
+\s*\d{1,3}\.\s)|\Z)/g;
+    var blocks = []; var m;
+    while((m = reSplit.exec(txt))){ blocks.push(m[0]); }
+    var parsed=[];
+    blocks.forEach(function(b){
+      var mnum = b.match(/^\s*(\d{1,3})\.\s/); if(!mnum) return;
+      var num = parseInt(mnum[1],10);
+      var stemMatch = b.split(/(?:?
+)\s*A\.\s/);
+      if(stemMatch.length<2) return;
+      var stem = stemMatch[0].replace(/^\s*\d{1,3}\.\s/,'').trim();
+      var rest = "A. " + stemMatch[1];
+      function take(label, next){
+        var re = new RegExp("(?:\r?\n)\s*"+label+"\.\s([\s\S]*?)"+(next? "(?:\r?\n)\s*"+next+"\.\s" : "$"));
+        var mm = rest.match(re); return mm? (mm[1].trim()) : "";
+      }
+      var A = take("A","B"), B = take("B","C"), C = take("C","D"), D = take("D", null);
+      var ans = (b.match(/Answer:\s*([A-D])/i)||[])[1] || (ANSWERS[String(num)]||"?");
+      var official = OFFICIAL[String(num)] || "";
+      parsed.push({ number:num, stem:stem, options:{A:A,B:B,C:C,D:D}, answer:ans, official:official });
+    });
+    if(!parsed.length){ preview.textContent = "Could not detect any blocks. Make sure each question starts like '12.' and options are labeled 'A.' 'B.' 'C.' 'D.' on new lines."; return; }
+    // Save into localStorage and refresh DATA
+    userData = parsed;
+    localStorage.setItem('frm_full_import', JSON.stringify(userData));
+    DATA = mergedPool();
+    preview.textContent = "Imported "+parsed.length+" questions: "+parsed.map(x=>x.number).sort((a,b)=>a-b).join(", ")+". Close this window, then click New Random.";
+  });
+
+  // Boot
+  document.getElementById('fallback').className='hidden';
+  document.getElementById('app').className='';
+  newSet();
+
+})();
+</script>
+</body>
+</html>
